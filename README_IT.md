@@ -28,7 +28,7 @@ Budgee è un'app per le finanze personali che si apre dal browser e si installa 
 ## Inizia in 3 passi
 
 1. Apri [financial-management-by-bonn.web.app](https://financial-management-by-bonn.web.app).
-2. Registrati con email e password, oppure premi **Prova la demo** nella schermata di accesso per guardarti intorno con dati di esempio, senza registrarti.
+2. Registrati con email e password, oppure premi **Prova la demo** nella schermata di accesso per guardarti intorno con dati di esempio, senza registrarti. Se ti registri, clicca il link nell'email di verifica per attivare l'account.
 3. Aggiungi la tua prima spesa: importo, categoria, data e metodo di pagamento.
 
 Per installarla sul telefono o sul computer vedi [Installazione](#installazione); ogni sezione è spiegata nella [guida utente](./USER_GUIDE_IT.md).

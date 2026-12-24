@@ -28,7 +28,7 @@ It was built for people who keep their finances in a notebook or a messy spreads
 ## Get started in 3 steps
 
 1. Open [financial-management-by-bonn.web.app](https://financial-management-by-bonn.web.app).
-2. Register with an email and a password, or click **Try the demo** on the sign-in screen to look around with sample data, without registering.
+2. Register with an email and a password, or click **Try the demo** on the sign-in screen to look around with sample data, without registering. If you register, click the link in the verification email to activate the account.
 3. Add your first expense: amount, category, date and payment method.
 
 To install it on a phone or a computer see [Installation](#installation); every section is explained in the [user guide](./USER_GUIDE.md).
