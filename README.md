@@ -381,7 +381,7 @@ On open, Budgee checks whether a new version has been published and asks: update
 
 An advanced feature. A small program running on your computer lets an MCP-compatible AI assistant (Claude Code, Claude Desktop and others) answer questions about your Budgee data. There is no Budgee server in between: the program signs in to Firebase with your account, reads only that account's data and follows the same security rules as the app. It is read-only: it never writes, does not read market prices, does not convert currencies (amounts stay per currency) and reports investments at cost basis, never at market value.
 
-Six tools:
+Seven tools:
 
 - `month_summary`: income, expenses, balance, spending by category and budgets for a month
 - `list_transactions`: the list of expenses and income, filterable by dates, category and type
@@ -389,8 +389,9 @@ Six tools:
 - `list_recurring`: recurring expenses and income
 - `list_financings`: loans, with paid instalments and remaining amount
 - `list_investments`: investments, with their cost basis
+- `monthly_totals`: income, expenses, balance and number of entries for every month of a range of up to 36 months, in one call
 
-Example questions: how much did I spend in October and in which categories? Which expenses did I record in the Groceries category in November? How much do I still owe on the mortgage? Which recurring entries are active? How much have I invested in total?
+Example questions: how much did I spend in October and in which categories? Which expenses did I record in the Groceries category in November? How much do I still owe on the mortgage? Which recurring entries are active? How much have I invested in total? How did my spending go month by month in 2025?
 
 You need Node.js 20 or later and Linux or macOS (on Windows, inside WSL). The account must use the monthly format: it converts by itself the first time you open the app, otherwise the tools answer `NOT_MIGRATED` and opening the app once fixes it.
 

@@ -539,9 +539,10 @@ Due modalità sugli stessi dati. Al primo avvio, prima del tutorial, l'app chied
 
 ### Budgee MCP: un assistente che legge i tuoi conti (dicembre 2026)
 
-Un programma a parte, che gira sul computer di chi lo installa, permette a un assistente AI compatibile MCP (Claude Code, Claude Desktop, altri) di rispondere a domande sui dati Budgee di quella persona. Sei tool, tutti in sola lettura: riepilogo del mese, elenco delle transazioni, spese per categoria, ricorrenze, finanziamenti, investimenti. Non c'è un server Budgee in mezzo: legge Firebase con l'account della persona, con le stesse regole di sicurezza dell'app.
+Un programma a parte, che gira sul computer di chi lo installa, permette a un assistente AI compatibile MCP (Claude Code, Claude Desktop, altri) di rispondere a domande sui dati Budgee di quella persona. Sette tool, tutti in sola lettura: riepilogo del mese, elenco delle transazioni, spese per categoria, ricorrenze, finanziamenti, investimenti e, dalla 0.3.0, i totali mese per mese su un intervallo. Non c'è un server Budgee in mezzo: legge Firebase con l'account della persona, con le stesse regole di sicurezza dell'app.
 
 - **Un comando per configurarlo**: `init` chiede email e password, prova l'accesso, salva il file delle credenziali leggibile solo dall'utente e stampa il comando per collegarlo all'assistente. Il programma si scarica da una release, con la sua impronta sha256 da verificare.
+- **Mese per mese in una chiamata** (0.3.0): `monthly_totals` restituisce entrate, spese, saldo e numero di voci di ogni mese di un intervallo fino a 36 mesi, per valuta, con i mesi vuoti a zero. Una domanda su un anno intero non richiede più una chiamata per mese. Il programma dichiara anche all'assistente la sua versione vera.
 - **Cosa non fa**: non scrive, non legge prezzi di mercato, non converte valute e riporta gli investimenti al costo di carico, mai al valore di mercato.
 - **Limiti detti per iscritto**: la password sta in chiaro nel file delle credenziali, e il limite di sola lettura sta nel codice, non nel database. Le avvertenze complete sono in [SECURITY_IT.md](./SECURITY_IT.md#budgee-mcp), la licenza è la sezione 9 di [LICENSE](./LICENSE).
 

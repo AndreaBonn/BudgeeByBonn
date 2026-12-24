@@ -810,7 +810,7 @@ It is an option for people who want to ask an AI assistant about their own accou
 - **No currency conversion.** Every amount is given per currency, for example 120.50 in EUR and 30 in USD, never added together.
 - **Only accounts in the monthly format.** Your account migrates by itself the first time you open the app after 22 September 2026. If the tools answer `NOT_MIGRATED`, open Budgee once and try again.
 
-Six tools, which the assistant picks by itself according to the question:
+Seven tools, which the assistant picks by itself according to the question:
 
 | Tool | What it returns |
 |---|---|
@@ -820,6 +820,7 @@ Six tools, which the assistant picks by itself according to the question:
 | `list_recurring` | Recurring items, expense and income, with frequency and status |
 | `list_financings` | Financings: instalment, instalments paid and total, remaining balance |
 | `list_investments` | Investments at cost basis, with the declared expected returns |
+| `monthly_totals` | Income, expenses, balance and number of entries for every month of a range, up to 36 months, per currency. A month with no entries is listed with zeros |
 
 ### Requirements
 
@@ -914,8 +915,9 @@ If after the restart Claude Desktop does not list budgee among its tools, check 
 - "Which recurring items do I have active?" (`list_recurring`)
 - "How many instalments are left on my mortgage?" (`list_financings`)
 - "How much have I invested, at cost basis?" (`list_investments`)
+- "How did 2025 go month by month? Income, expenses and balance." (`monthly_totals`)
 
-Without a date range the program reads every month of the account, and each month is one database read: on an account with many months it is better to name a period.
+Without a date range the program reads every month of the account, and each month is one database read: on an account with many months it is better to name a period. `monthly_totals` always works on a range of at most 36 months and reads it in one go.
 
 ### Updating it
 
@@ -938,7 +940,7 @@ Errors have a code. The program's messages are in Italian.
 | `NOT_MIGRATED` | The account is still in the old format | Open the Budgee app once, then try again |
 | `SCHEMA_UNSUPPORTED` | The account is newer than the program knows | Download the latest release |
 | `PERMISSION_DENIED` | The security rules deny the read | Try `init` again; if it persists, report it with the [feedback guide](./FEEDBACK.md) |
-| `VALIDATION_ERROR` | A value in the request is not valid, for example a badly written date | Rephrase the question with dates as year-month-day |
+| `VALIDATION_ERROR` | A value in the request is not valid, for example a badly written date, a range whose start comes after its end, or more than 36 months | Rephrase the question with dates as year-month-day and ranges of at most 36 months |
 | `CREDENTIALS_MISSING` | The path of the credentials file is not set | Register it again with `--env BUDGEE_CREDENTIALS_PATH=...` |
 | `CREDENTIALS_NOT_FOUND` | The file does not exist | Run `init` again |
 | `CREDENTIALS_INSECURE` | The file or its folder has permissions that are too open, another owner, or the file is a symbolic link | The message says which: usually `chmod 600` on the file and `chmod 700` on the folder |

@@ -810,7 +810,7 @@ Non c'è un'API web né un server Budgee in mezzo. Il programma entra in Firebas
 - **Nessuna conversione di valuta.** Ogni importo è dato per valuta, per esempio 120,50 in EUR e 30 in USD, mai sommati.
 - **Solo conti nel formato a mesi.** Il tuo conto migra da solo la prima volta che apri l'app dopo il 22 settembre 2026. Se gli strumenti rispondono `NOT_MIGRATED`, apri Budgee una volta e riprova.
 
-Sei strumenti, che l'assistente sceglie da solo secondo la domanda:
+Sette strumenti, che l'assistente sceglie da solo secondo la domanda:
 
 | Strumento | Cosa restituisce |
 |---|---|
@@ -820,6 +820,7 @@ Sei strumenti, che l'assistente sceglie da solo secondo la domanda:
 | `list_recurring` | Le ricorrenti, di spesa e di entrata, con frequenza e stato |
 | `list_financings` | I finanziamenti: rata, rate pagate e totali, residuo |
 | `list_investments` | Gli investimenti al costo di carico, con i rendimenti attesi dichiarati |
+| `monthly_totals` | Entrate, spese, saldo e numero di voci di ogni mese di un intervallo, fino a 36 mesi, per valuta. Un mese senza voci compare con gli zeri |
 
 ### Cosa serve
 
@@ -914,8 +915,9 @@ Se dopo il riavvio Claude Desktop non mostra budgee fra i suoi strumenti, contro
 - "Quali ricorrenti ho attive?" (`list_recurring`)
 - "Quante rate mi restano sul mutuo?" (`list_financings`)
 - "Quanto ho investito, al costo di carico?" (`list_investments`)
+- "Com'è andato il 2025 mese per mese? Entrate, spese e saldo." (`monthly_totals`)
 
-Senza un intervallo di date il programma legge tutti i mesi del conto, e ogni mese è una lettura sul database: su un conto con molti mesi conviene indicare un periodo.
+Senza un intervallo di date il programma legge tutti i mesi del conto, e ogni mese è una lettura sul database: su un conto con molti mesi conviene indicare un periodo. `monthly_totals` lavora sempre su un intervallo di al massimo 36 mesi e lo legge in una volta sola.
 
 ### Aggiornarlo
 
@@ -938,7 +940,7 @@ Gli errori hanno un codice. I messaggi del programma sono in italiano.
 | `NOT_MIGRATED` | Il conto è ancora nel formato vecchio | Apri l'app Budgee una volta, poi riprova |
 | `SCHEMA_UNSUPPORTED` | Il conto è più recente di quanto il programma conosca | Scarica l'ultima release |
 | `PERMISSION_DENIED` | Le regole di sicurezza negano la lettura | Riprova con `init`; se persiste, segnalalo con la [guida feedback](./FEEDBACK_IT.md) |
-| `VALIDATION_ERROR` | Un dato della richiesta non è valido, per esempio una data scritta male | Riformula la domanda con le date nel formato anno-mese-giorno |
+| `VALIDATION_ERROR` | Un dato della richiesta non è valido, per esempio una data scritta male, un intervallo che finisce prima di cominciare o più di 36 mesi | Riformula la domanda con le date nel formato anno-mese-giorno e intervalli di al massimo 36 mesi |
 | `CREDENTIALS_MISSING` | Il percorso del file credenziali non è impostato | Rifai la registrazione con `--env BUDGEE_CREDENTIALS_PATH=...` |
 | `CREDENTIALS_NOT_FOUND` | Il file non esiste | Rilancia `init` |
 | `CREDENTIALS_INSECURE` | Il file o la sua cartella hanno permessi troppo larghi, un altro proprietario, o il file è un link simbolico | Il messaggio dice quale: di norma `chmod 600` sul file e `chmod 700` sulla cartella |

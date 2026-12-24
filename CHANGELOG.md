@@ -537,9 +537,10 @@ Two modes on the same data. At first start, before the tutorial, the app asks wh
 
 ### Budgee MCP: an assistant that reads your accounts (December 2026)
 
-A separate program, running on the computer of whoever installs it, lets an MCP-compatible AI assistant (Claude Code, Claude Desktop, others) answer questions about that person's Budgee data. Six tools, all read-only: month summary, transaction list, spending by category, recurring items, financings, investments. There is no Budgee server in between: it reads Firebase with the person's own account, under the same security rules as the app.
+A separate program, running on the computer of whoever installs it, lets an MCP-compatible AI assistant (Claude Code, Claude Desktop, others) answer questions about that person's Budgee data. Seven tools, all read-only: month summary, transaction list, spending by category, recurring items, financings, investments and, from 0.3.0, monthly totals over a range. There is no Budgee server in between: it reads Firebase with the person's own account, under the same security rules as the app.
 
 - **One command to set it up**: `init` asks for email and password, tests the login, saves the credentials file readable only by the user and prints the command to connect it to the assistant. The program is downloaded from a release, with its sha256 fingerprint to verify.
+- **Month by month in one call** (0.3.0): `monthly_totals` returns income, expenses, balance and number of entries for every month of a range of up to 36 months, per currency, with empty months at zero. A question about a whole year no longer needs one call per month. The program now also reports its real version to the assistant.
 - **What it does not do**: it does not write, does not read market prices, does not convert currencies and reports investments at cost basis, never at market value.
 - **Limits stated in writing**: the password sits in plain text in the credentials file, and the read-only limit lives in the code, not in the database. The full warnings are in [SECURITY.md](./SECURITY.md#budgee-mcp), the license is section 9 of [LICENSE](./LICENSE).
 

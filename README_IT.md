@@ -381,7 +381,7 @@ All'apertura Budgee controlla se è stata pubblicata una versione nuova e chiede
 
 Funzione per utenti avanzati. Un piccolo programma che gira sul tuo computer permette a un assistente AI compatibile con MCP (Claude Code, Claude Desktop e altri) di rispondere a domande sui tuoi dati Budgee. Non c'è un server Budgee in mezzo: il programma entra in Firebase con il tuo account, legge solo i dati di quell'account e applica le stesse regole di sicurezza dell'app. È in sola lettura: non scrive mai, non legge i prezzi di mercato, non converte le valute (gli importi restano per valuta) e riporta gli investimenti al costo di carico, mai al valore di mercato.
 
-Sei strumenti:
+Sette strumenti:
 
 - `month_summary`: entrate, spese, saldo, spese per categoria e budget di un mese
 - `list_transactions`: l'elenco di spese ed entrate, filtrabile per date, categoria e tipo
@@ -389,8 +389,9 @@ Sei strumenti:
 - `list_recurring`: le spese e le entrate ricorrenti
 - `list_financings`: i finanziamenti, con rate pagate e residuo
 - `list_investments`: gli investimenti, con il costo di carico
+- `monthly_totals`: entrate, spese, saldo e numero di voci di ogni mese di un intervallo fino a 36 mesi, in una chiamata sola
 
-Esempi di domande: quanto ho speso a ottobre e in quali categorie? Quali spese ho registrato nella categoria Alimentari a novembre? Quanto mi resta da pagare sul mutuo? Quali ricorrenze ho attive? Quanto ho investito in totale?
+Esempi di domande: quanto ho speso a ottobre e in quali categorie? Quali spese ho registrato nella categoria Alimentari a novembre? Quanto mi resta da pagare sul mutuo? Quali ricorrenze ho attive? Quanto ho investito in totale? Com'è andata la spesa mese per mese nel 2025?
 
 Servono Node.js 20 o successivo e Linux o macOS (su Windows dentro WSL). Il conto deve usare il formato a mesi: si converte da solo la prima volta che apri l'app, altrimenti gli strumenti rispondono `NOT_MIGRATED` e basta aprire l'app una volta.
 
