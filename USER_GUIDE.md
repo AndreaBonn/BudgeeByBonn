@@ -72,11 +72,15 @@ Installing also unlocks one thing the browser tab cannot do: sharing a photo to 
 
 The verification step is not optional: an unverified account cannot use the app. If the message does not arrive within a few minutes, check the spam folder before asking for another one.
 
-If a field blocks the form, the error appears under that field. It used to appear one at a time: with an empty email and a weak password you fixed the email, submitted again, and only then found the second problem.
+If more than one field blocks the form, each error appears under its own field, all at once: fix everything and submit once.
 
 ### Signing in and out
 
 The **Profile** menu in the header holds the sign-out button, together with the theme, the language and the currency. See [chapter 3](#3-finding-your-way-around). Budgee keeps you signed in until you sign out yourself: on a shared device, remember to sign out from the **Profile** menu.
+
+### Forgot your password
+
+On the sign-in screen press **Forgot password**, enter your account email and confirm: Budgee sends you an email with a link to choose a new password. If the message does not arrive within a few minutes, check your spam folder. Password recovery is switched off in the demo.
 
 ### Changing your password
 
@@ -177,15 +181,15 @@ Most sections have a period filter: current month, previous month, year, or a cu
 
 ### Hiding what you do not use
 
-Each section has a **Customize** button (title: "Select sections to show"). Not everyone wants the calendar, or the Sankey diagram, or the cash chart. Turn off what you do not read: the choice is saved and synced, so you set it once.
+Each section has a **Customize** button (title: "Select sections to show"). Not everyone wants the calendar, or the Sankey diagram (a flow chart that shows where your money comes from and where it goes), or the cash chart. Turn off what you do not read: the choice is saved and synced, so you set it once.
 
-Two blocks start hidden for new users because they repeat what is already on screen: **Savings Rate** in Expenses, since the Period Summary already says how much of your income you kept, and **Totals Summary** in Savings, which repeats the income and expenses of the summary. Open **Customize** to show them. In Expenses and Income the list now follows the summary, and in Savings the key numbers do. If you had already saved your own layout, it is left exactly as it was.
+Two blocks start hidden for new users because they repeat what is already on screen: **Savings Rate** in Expenses, since the Period Summary already says how much of your income you kept, and **Totals Summary** in Savings, which repeats the income and expenses of the summary. Open **Customize** to show them. In Expenses and Income the list follows the summary, and in Savings the key numbers do. A layout you saved yourself is never changed.
 
 ### When a new version ships
 
 On open, Budgee checks whether one has been published. If so a notice appears with two choices: **Update** applies the new version and reloads the page, **Later** leaves it waiting and offers it again next time you open the app.
 
-The update never starts on its own. A version taking over while you are typing an expense is the fastest way to lose it, so until you accept you keep using the one you opened. If you have several Budgee tabs, accepting in one updates the others: they were the worst case, old code running underneath a new release.
+The update never starts on its own. A version taking over while you are typing an expense is the fastest way to lose it, so until you accept you keep using the one you opened. If you have several Budgee tabs, accepting in one updates the others, so old code never keeps running underneath a new release.
 
 ---
 
@@ -206,7 +210,7 @@ The update never starts on its own. A version taking over while you are typing a
 | **Location** | Optional. The country where you made the expense, picked from a list you can search by typing. At the top of the list you find the last three countries you used. See "Where you spent" below. |
 | **Link to a financing or an investment** | The two link fields sit behind this toggle, closed by default. Open it to tie the expense to a loan instalment (the balance goes down by itself) or to an investment. |
 | **Recurring** | Turns the expense into a recurring one. See [chapter 8](#8-recurring-transactions). |
-| **Tax-deductible** | Flags the expense for the end-of-year report. See [chapter 14](#14-deductible-expenses). |
+| **Tax-deductible** | Flags the expense for the end-of-year report, whether it is a deduction or a tax credit. See [chapter 14](#14-deductible-expenses). |
 
 4. Press **Add Expense**.
 
@@ -223,7 +227,7 @@ Set your **Home country** once in the Profile menu. From then on:
 - An expense made in another country shows that country's name next to it in the list. Expenses in your home country carry no label, so the ones that stand out are the foreign ones.
 - The optional **Location** field can be set when you add an expense, changed later in the edit popup, and carried by recurring expenses and by the CSV and Excel import and export.
 - The first time you choose a home country, Budgee assigns it quietly to the expenses you recorded before. Because this writes a value you never entered for any past trip, Budgee saves a safety copy first.
-- Expenses that still have no country are counted by a badge on a gear in the corner of the **Geographic Distribution** section ([chapter 15](#15-reading-your-numbers)).
+- Expenses that still have no country are counted by a badge (a small number) on a gear in the corner of the **Geographic Distribution** section ([chapter 15](#15-reading-your-numbers)).
 
 ### Searching
 
@@ -314,7 +318,7 @@ Press **Complete the missing methods** and Budgee groups what is missing by cate
 
 ### Why it matters
 
-Without this field, the cash chart in the Expenses tab has no denominator, and the tax check cannot tell which of your deductible expenses were paid in cash. Both are described further down.
+Without this field, the cash chart in the Expenses tab has no total to calculate the percentage on, and the tax check cannot tell which of your deductible expenses were paid in cash. Both are described further down.
 
 ### Meal vouchers, a method with a balance
 
@@ -496,7 +500,7 @@ A cryptocurrency investment is a register of purchases, not a single amount. Cho
 The card shows the quantity held and the average purchase price. The price comes from CoinGecko. The **Current value** has four possible states:
 
 - **Reading the price**, while it loads
-- the value, with the **24h change** on its own line and the **Unrealised gain/loss**
+- the value, with the **24h change** on its own line and the **Unrealised gain/loss** (the difference between today's value and what you paid, not yet cashed in)
 - the same figures with "Price read on" and the date, when the last reading is older than ten minutes
 - **Price unavailable**, with a refresh button, when no price was ever read
 
@@ -504,7 +508,7 @@ The refresh button (**Refresh the price**) asks for a new reading. Under it a ch
 
 ![A cryptocurrency position](./docs/screenshots/en/14-crypto.png)
 
-**Record a sale** on the card takes the quantity sold, the sale price and the date. Selling more than you hold is refused, and a sale that empties the position points you to the investment liquidation. The **Realised gain/loss** is then shown per year under two criteria side by side, **LIFO** and **Average cost**, because on a partial sale they can differ and even have opposite signs. A notice states that the figure is indicative and not a tax return. Gains, realised or not, never enter the totals of the app. The investments CSV export adds four columns for each position: the asset, the quantity held, the average cost and the quantity sold.
+**Record a sale** on the card takes the quantity sold, the sale price and the date. Selling more than you hold is refused, and a sale that empties the position points you to the investment liquidation. The **Realised gain/loss** is then shown per year under two criteria side by side, **LIFO** (the units bought last count as sold first) and **Average cost** (the average price of all your purchases), because on a partial sale they can differ and even have opposite signs. A notice states that the figure is indicative and not a tax return. Gains, realised or not, never enter the totals of the app. The investments CSV export adds four columns for each position: the asset, the quantity held, the average cost and the quantity sold.
 
 ---
 
@@ -514,7 +518,7 @@ The refresh button (**Refresh the price**) asks for a new reading. Under it a ch
 2. Enter the amount, the start and end dates, the number of instalments, the instalment amount and the interest rate.
 3. Record what you have already paid, either instalment by instalment or as a cumulative figure.
 
-From then on, an expense linked to that loan reduces the balance by itself. The detail view shows the payment history and the amortisation schedule, and the section totals tell you how much you owe in total, how much of it is interest, and what you pay per month across every loan.
+From then on, an expense linked to that loan reduces the balance by itself. The detail view shows the payment history and the amortisation schedule (the table of instalments, with the principal and interest part of each), and the section totals tell you how much you owe in total, how much of it is interest, and what you pay per month across every loan.
 
 ![Loans with payment progress](./docs/screenshots/en/16-financings.png)
 
@@ -547,19 +551,21 @@ The section totals separate credits from debts and show the net figure. Everythi
 
 ## 14. Deductible expenses
 
+Two terms that often get mixed up. A **deduction** is subtracted from the income you pay tax on, so it lowers your taxable income. A **tax credit** is subtracted directly from the tax already calculated, as a percentage of the expense (for example 19%). The **Tax-deductible** flag in the form covers both: in this chapter "tax-deductible" means the feature in general, while each tax type uses the right term.
+
 1. While recording an expense, switch on **Tax-deductible**.
 2. Open the deductible box in the Expenses tab to see the running total for the current year and the one before.
 3. Drill into any past year.
 4. Add a deductible amount that has no matching expense with the "extra" entries.
 5. Read the breakdown by category to see what actually contributes.
 
-Recurring deductible expenses are flagged by themselves. Deductible capital contributions on investments are counted too. You can remove the flag from an expense without deleting the expense.
+Recurring tax-deductible expenses are flagged by themselves. Deductible capital contributions on investments are counted too. You can remove the flag from an expense without deleting the expense.
 
 Everything here feeds [chapter 18](#18-documents-for-your-accountant).
 
 ### The tax type
 
-Every deductible entry can have a **Tax type** chosen from a list of eighteen, for example supplementary pension, health expenses, mortgage interest, education or donations, with **Other** at the end.
+Every tax-deductible entry can have a **Tax type** chosen from a list of eighteen, for example supplementary pension, health expenses, mortgage interest, education or donations, with **Other** at the end. Each type is either a deduction or a tax credit: supplementary pension, mandatory social security contributions and periodic allowances to a spouse are deductions; health expenses, mortgage interest, education and donations are tax credits.
 
 ![The tax types of deductible expenses](./docs/screenshots/en/33-tax-types.png)
 
@@ -623,7 +629,7 @@ Line charts with time on the horizontal axis are explored with a finger or a mou
 3. Under the chart the values of the chosen point appear: the period and the figures.
 4. When the chart opens, the cursor starts at the most recent point.
 
-Where a point has a detail view, a button under the chart opens it: it replaces the old tap on the point. The cursor can also be moved from the keyboard, and a screen reader reads the values of the point.
+Where a point has a detail view, a button under the chart opens it. The cursor can also be moved from the keyboard, and a screen reader reads the values of the point.
 
 ### Cumulative expenses and income
 
@@ -639,12 +645,12 @@ In the Expenses tab, Budgee charts how much of your spending goes through cash, 
 
 ![Cash share](./docs/screenshots/en/04-cash-share.png)
 
-The share is measured on amounts, not on the number of entries, and the denominator only counts what has a known payment method. Whatever is still missing is stated explicitly rather than quietly lowering the percentage.
+The share is measured on amounts, not on the number of entries, and the total it is measured against only counts what has a known payment method. Whatever is still missing is stated explicitly rather than quietly lowering the percentage.
 
 ### Insights
 
-- A calendar heatmap of the month, day by day
-- A Sankey diagram of where the money flows
+- A calendar heatmap of the month, day by day: the color of each day is more intense where you spent more
+- A Sankey diagram of where the money flows (the wider the band, the larger the amount)
 - Cumulative trends for expenses, income and savings
 - Patterns and anomalies, with short suggestions
 - The current period against the previous ones
@@ -697,9 +703,9 @@ A notice stays at the top of the wizard for its whole length: the amounts are es
 
 A single ZIP holding the documents you picked, plus what Budgee already knows:
 
-- Your deductible expenses for the year, grouped by category, with totals, and your income
+- Your tax-deductible expenses for the year (deductions and tax credits), grouped by category, with totals, and your income
 - A list of what is missing, keeping the mandatory items apart from the optional ones
-- A note on the deductible expenses you paid in cash. Since 2020 the 19% relief generally requires a traceable payment, with medicines and public health providers as the exceptions. Budgee does not know who provided a service, so this is a list to check with your accountant, not a verdict.
+- A note on the deductible expenses you paid in cash. Since 2020 the 19% tax credit generally requires a traceable payment, with medicines and public health providers as the exceptions. Budgee does not know who provided a service, so this is a list to check with your accountant, not a verdict.
 - A list of the things that are not files at all: your IBAN, your dependants' tax codes, your withholding agent's details. Budgee names them without including them, because a ZIP travelling by email is no place for that.
 
 The wizard follows Italian tax rules for the year you choose. If you file somewhere else, the list will not match what you need.
@@ -817,9 +823,9 @@ Six tools, which the assistant picks by itself according to the question:
 
 ### Requirements
 
-- **Node.js 20 or later** (tested on 20, 22 and 24).
+- **Node.js 20 or later** (tested on 20, 22 and 24). You download it from [nodejs.org](https://nodejs.org); `node --version` tells you which version is installed.
 - **Linux or macOS.** On Windows the program refuses to start: use it inside WSL.
-- A Budgee account that has been opened at least once after 22 September 2026.
+- A Budgee account (you create one at [financial-management-by-bonn.web.app](https://financial-management-by-bonn.web.app), see [chapter 2](#2-your-account)) that has been opened at least once after 22 September 2026.
 - An MCP-compatible assistant, for example Claude Code or Claude Desktop.
 
 ### Install and verify
@@ -830,10 +836,13 @@ Download the file from the latest release and check that it is the published one
 mkdir -p ~/.local/share/budgee-mcp && cd ~/.local/share/budgee-mcp
 curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs
 curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs.sha256
-sha256sum -c budgee-mcp.mjs.sha256      # macOS: shasum -a 256 -c budgee-mcp.mjs.sha256
+# Linux
+sha256sum -c budgee-mcp.mjs.sha256
+# macOS (instead of the Linux line)
+shasum -a 256 -c budgee-mcp.mjs.sha256
 ```
 
-The check must answer `OK`. If it does not, delete the file and download it again: do not use it. To see the version: `node budgee-mcp.mjs --version`. The `--help` command lists the commands.
+Use the line for your system: the check must answer `OK`. If it does not, delete the file and download it again: do not use it. To see the version: `node budgee-mcp.mjs --version`. The `--help` command lists the commands.
 
 ### Set up the credentials with `init`
 
@@ -863,21 +872,37 @@ The program must be registered with no other arguments: an unknown argument make
 
 ### Connect it to Claude Desktop
 
-Add a `budgee` entry to Claude Desktop's MCP servers, with the absolute paths of your computer in place of the placeholders:
+Claude Desktop reads MCP servers from a configuration file, `claude_desktop_config.json`. You open it from Claude Desktop with **Settings > Developer > Edit Config**. On disk it lives at:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
+Add a `budgee` entry to the MCP servers. If the file already has an `"mcpServers"` block, the entry goes inside that one, separated from the others by a comma, without creating a second block. The values are the three that `init` printed at the end: command (`node`), argument (the path of `budgee-mcp.mjs`) and variable (`BUDGEE_CREDENTIALS_PATH`, the path of the credentials file).
+
+Paths must be written in full: inside the JSON the tilde `~` is not expanded. Example on macOS, with your user name in place of `<your-name>`:
 
 ```json
 {
   "mcpServers": {
     "budgee": {
       "command": "node",
-      "args": ["/absolute/path/budgee-mcp.mjs"],
+      "args": ["/Users/<your-name>/.local/share/budgee-mcp/budgee-mcp.mjs"],
       "env": {
-        "BUDGEE_CREDENTIALS_PATH": "/absolute/path/credentials.json"
+        "BUDGEE_CREDENTIALS_PATH": "/Users/<your-name>/.config/budgee-mcp/credentials.json"
       }
     }
   }
 }
 ```
+
+Save the file, then quit Claude Desktop completely and reopen it. On macOS closing the window is not enough: use Cmd+Q.
+
+If Claude Desktop cannot find `node` (this happens when Node is installed with a version manager), write the full path printed by `which node` in the terminal in place of `"node"`.
+
+### Check that it works
+
+- In Claude Code, `claude mcp list` must show `budgee` as connected.
+- In any assistant, ask one of the "Questions to try" below. If it answers with your own numbers, it works.
 
 ### Questions to try
 
@@ -892,7 +917,9 @@ Without a date range the program reads every month of the account, and each mont
 
 ### Updating it
 
-Download the new release over the old file with the same `curl` commands and repeat the fingerprint check. The credentials file and the registration in the assistant stay as they are.
+Download the new release over the old file with the same `curl` commands and repeat the fingerprint check. The credentials file and the registration in the assistant stay as they are. After replacing the file, restart the assistant.
+
+To know when a new version is out, check the [Releases](https://github.com/AndreaBonn/BudgeeByBonn/releases) page of the repository. On GitHub you can follow it with **Watch > Custom > Releases**.
 
 ### If you change your Budgee password
 
@@ -904,7 +931,7 @@ Errors have a code. The program's messages are in Italian.
 
 | Code | What it means | What to do |
 |---|---|---|
-| `AUTH_FAILED` | Wrong email or password | Run `init` again with the right details, then restart the assistant: after a refusal the running program does not retry the sign-in for 5 minutes |
+| `AUTH_FAILED` | Budgee did not let you in: the email and password do not match | Run `node budgee-mcp.mjs init` again with the right details, then close and reopen the assistant (if you do not, the program that is already running waits 5 minutes before trying again) |
 | `UNAVAILABLE` | Network or Firebase not reachable | Check your connection and try again |
 | `NOT_MIGRATED` | The account is still in the old format | Open the Budgee app once, then try again |
 | `SCHEMA_UNSUPPORTED` | The account is newer than the program knows | Download the latest release |
@@ -916,7 +943,7 @@ Errors have a code. The program's messages are in Italian.
 | `CREDENTIALS_INVALID` | The file is not valid JSON or a field is missing | Run `init` again |
 | `INTERNAL` | Unexpected error | Try again; if it persists, report it |
 
-A tool error does not close the program: the next question gets an answer. The `CREDENTIALS_*` errors are different: the file is read at startup, so the program writes the code and stops. For every question the program writes one log line to stderr, with no amounts, descriptions or emails, for example `tool=month_summary outcome=ok`.
+A tool error does not close the program: the next question gets an answer. The `CREDENTIALS_*` errors are different: the file is read at startup, so the program writes the code and stops. For every question the program writes one log line to stderr (the channel programs use for diagnostic messages), with no amounts, descriptions or emails, for example `tool=month_summary outcome=ok`.
 
 ### What to know before using it
 

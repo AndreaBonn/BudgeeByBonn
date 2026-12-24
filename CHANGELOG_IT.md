@@ -306,7 +306,7 @@ I test sono **comportamentali**, non tautologici. Ogni nuovo modulo passa per un
 ### Il pacchetto fiscale
 
 - **Una procedura guidata per il commercialista** (agosto): sette profili, dal dipendente che presenta il 730 al socio di una società o all'impresa in contabilità ordinaria. Un filtro per capitoli riduce la ventina di sezioni per profilo alle sole schermate che riguardano chi ha davanti.
-- **Nell'archivio va anche quello che Budgee sa già** (agosto): spese detraibili raggruppate per categoria, entrate, totali.
+- **Nell'archivio va anche quello che Budgee sa già** (agosto): spese deducibili e detraibili raggruppate per categoria, entrate, totali.
 - **Quello che manca viene nominato** (agosto): una sezione vuota non distingue "non ce l'ho" da "me ne sono dimenticato". L'elenco viene generato sempre, anche quando non manca nulla, perché un archivio senza lascia il dubbio che il controllo non sia stato fatto.
 - **Il contante e la detrazione del 19%** (agosto): dal 2020 la detrazione spetta di norma solo con pagamento tracciabile, salvo farmaci e strutture pubbliche. Budgee non registra chi ha erogato una prestazione, quindi segnala e non sentenzia.
 - **Quello che non è un file** (agosto): IBAN, codici fiscali dei familiari a carico, dati del sostituto d'imposta. L'archivio li nomina senza contenerli: uno ZIP che viaggia per email non è il posto giusto.
@@ -526,12 +526,12 @@ Due modalità sugli stessi dati. Al primo avvio, prima del tutorial, l'app chied
 - **Il portafoglio a carte** (dicembre): gli investimenti attivi sono carte che sporgono da un portafoglio, e un tocco apre la scheda completa in un popup. Il totale investito sta nella tasca del portafoglio. Il tasso medio si legge sia sugli investimenti attivi sia su tutti (novembre).
 - **Slider sui grafici a linea** (dicembre): si trascina lungo il grafico, un punto alla volta, e sotto compaiono i valori di quel punto. Vale per trend di spese ed entrate, risparmi, grafici del mese, entrate e uscite del report e valore di una posizione crypto. Il clic su un punto è diventato un bottone sotto il grafico.
 - **Grafici cumulati** (dicembre): spese ed entrate cumulate nel tempo, con un menu per scegliere il periodo.
-- **Tipo fiscale delle voci deducibili** (novembre): ogni voce può avere un tipo scelto da un elenco di diciotto, proposto in automatico quando il collegamento è chiaro (per esempio un fondo pensione). Un riepilogo per tipo mostra i tetti annuali. È un'indicazione, non una dichiarazione dei redditi, e Budgee non conosce il reddito: lo dice nella pagina. Se una voce viene lasciata fuori perché manca un tasso di cambio, l'app lo segnala.
+- **Tipo fiscale delle voci deducibili e detraibili** (novembre): ogni voce può avere un tipo scelto da un elenco di diciotto, proposto in automatico quando il collegamento è chiaro (per esempio un fondo pensione). Un riepilogo per tipo mostra i tetti annuali. È un'indicazione, non una dichiarazione dei redditi, e Budgee non conosce il reddito: lo dice nella pagina. Se una voce viene lasciata fuori perché manca un tasso di cambio, l'app lo segnala.
 
 ### Cose più piccole che si notano
 
 - **Pagamenti una tantum programmati** (ottobre): la ricorrenza ha ora anche l'opzione "una volta sola", con data, per un pagamento che si sa già che arriverà.
-- **Spese pagate in parte con buoni pasto** (novembre): una spesa si divide fra buoni e altro metodo. Una spesa deducibile non si può pagare con i buoni. Nel pannello del saldo compaiono anche l'andamento mensile e l'autonomia residua dei buoni (ottobre).
+- **Spese pagate in parte con buoni pasto** (novembre): una spesa si divide fra buoni e altro metodo. Una spesa deducibile o detraibile non si può pagare con i buoni. Nel pannello del saldo compaiono anche l'andamento mensile e l'autonomia residua dei buoni (ottobre).
 - **"Paga rata"** (dicembre) sui finanziamenti attivi: apre il form della spesa già compilato.
 - **Gli ultimi tre paesi usati** (ottobre) stanno in cima al form della spesa.
 - **Si resta connessi fino al logout** (dicembre): il logout automatico per inattività è stato tolto.
@@ -576,7 +576,7 @@ In un anno Budgee è passata da un'app funzionante ma fragile a un prodotto:
 2. **Sicuro**: tutti i vettori XSS noti chiusi, CSV injection bloccata, password con regole di complessità, UUID per gli ID, regole Firestore restrittive.
 3. **Affidabile**: gli errori che prima sparivano silenziosamente ora sono visibili. Un pulsante che non funziona spiega il perché.
 4. **Verificabile**: 18.874 test su 1.190 suite, tutti verdi al 24 dicembre 2026. Una modifica futura che rompe qualcosa viene intercettata prima del deploy.
-5. **Trasparente**: il codice è linkato dall'header dell'app. Chiunque può verificare cosa fa Budgee con i propri dati.
+5. **Trasparente**: il codice è linkato dall'header dell'app. Chiunque può verificare cosa fa Budgee con i propri dati. (Non vale più: oggi il codice sorgente è privato.)
 6. **Tuo**: l'intero account si scarica in un unico archivio, la cancellazione non lascia residui, e l'unica funzione che manda dati a un terzo lo chiede prima e si può spegnere.
 7. **Senza un muro davanti**: le transazioni si leggono e si scrivono nei documenti mensili, e il passo che ferma la crescita del record unico è costruito, provato e in attesa di essere acceso.
 8. **Con le regole scritte**: termini d'uso e informativa privacy si leggono prima di registrarsi, l'accettazione resta agganciata alla versione del testo, e una versione nuova dell'app non subentra finché non sei tu a dire di sì.

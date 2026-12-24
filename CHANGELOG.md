@@ -305,7 +305,7 @@ Tests are **behavioural**, not tautological. Every new module goes through a **r
 ### The tax package
 
 - **A wizard for the accountant** (August): seven profiles, from an employee filing a 730 to a partner in a company or a business on ordinary accounting. A chapter filter turns roughly twenty sections per profile into only the screens that concern the person in front of it.
-- **What Budgee already knows goes in the archive** (August): deductible expenses grouped by category, income, totals.
+- **What Budgee already knows goes in the archive** (August): tax-deductible expenses grouped by category, income, totals.
 - **What is missing is named** (August): an empty section does not distinguish "I do not have this" from "I forgot". The list is always generated, even when nothing is missing, because an archive without it leaves the doubt that the check never ran.
 - **Cash and the 19% relief** (August): since 2020 the relief generally requires a traceable payment, medicines and public providers aside. Budgee does not record who provided a service, so it flags rather than rules.
 - **What is not a file** (August): IBAN, dependants' tax codes, withholding agent details. The archive names them without containing them: a ZIP travelling by email is no place for those.
@@ -524,12 +524,12 @@ Two modes on the same data. At first start, before the tutorial, the app asks wh
 - **The card wallet** (December): active investments are cards sticking out of a wallet, and a tap opens the full card in a popup. The total invested sits in the wallet's pocket. The average rate is shown for active investments and for all of them (November).
 - **Sliders on line charts** (December): drag along the chart, one point at a time, and the values of that point appear below. It covers the expense and income trends, savings, the charts of the month, the report's income and outflow and the value of a crypto position. Clicking a point became a button below the chart.
 - **Cumulative charts** (December): expenses and income accumulated over time, with a menu to pick the period.
-- **Tax type of deductible items** (November): each item can have a type chosen from a list of eighteen, proposed automatically when the link is clear (for example a pension fund). A summary by type shows the yearly caps. It is an indication, not a tax return, and Budgee does not know your income: the page says so. If an item is left out because an exchange rate is missing, the app says so.
+- **Tax type of deductible and tax-credit items** (November): each item can have a type chosen from a list of eighteen, proposed automatically when the link is clear (for example a pension fund). A summary by type shows the yearly caps. It is an indication, not a tax return, and Budgee does not know your income: the page says so. If an item is left out because an exchange rate is missing, the app says so.
 
 ### Smaller things you notice
 
 - **Scheduled one-time payments** (October): recurrences now also have a "one time only" option, with a date, for a payment you already know is coming.
-- **Expenses partly paid with meal vouchers** (November): an expense is split between vouchers and another method. A deductible expense cannot be paid with vouchers. The balance panel also shows the monthly trend and the remaining autonomy of the vouchers (October).
+- **Expenses partly paid with meal vouchers** (November): an expense is split between vouchers and another method. A tax-deductible expense cannot be paid with vouchers. The balance panel also shows the monthly trend and the remaining autonomy of the vouchers (October).
 - **"Pay installment"** (December) on active financings: opens the expense form already filled in.
 - **The last three countries used** (October) sit at the top of the expense form.
 - **You stay signed in until you log out** (December): the automatic logout for inactivity was removed.
@@ -574,7 +574,7 @@ In one year Budgee evolved from a working but fragile app into a product that is
 2. **Secure**: every known XSS vector closed, CSV injection blocked, password complexity rules, UUIDs as IDs, restrictive Firestore rules.
 3. **Reliable**: errors that used to vanish silently are now visible. A button that does not work tells you why.
 4. **Verifiable**: 18,874 tests across 1,190 suites, all passing on 24 December 2026. A future change that breaks something is caught before deploy.
-5. **Transparent**: the code is linked from the app's header. Anyone can verify what Budgee does with their data.
+5. **Transparent**: the code is linked from the app's header. Anyone can verify what Budgee does with their data. (No longer true: the source code is private today.)
 6. **Yours**: the whole account downloads as a single archive, the deletion leaves nothing behind, and the one feature that sends data to a third party asks first and can be switched off.
 7. **Not about to hit a wall**: transactions are read from and written to monthly documents, and the step that stops the single record from growing is built, tested and waiting to be switched on.
 8. **Working to written rules**: the terms of use and the privacy notice can be read before registering, the acceptance stays tied to the version of the text, and a new release does not take over until you say so.

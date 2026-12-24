@@ -81,19 +81,19 @@ When you request a feature, the more concrete the request, the more it helps.
 ### Example feature request
 
 ```
-Subject: [FEATURE] Add support for cryptocurrency tracking
+Subject: [FEATURE] Automatic import of bank transactions
 
 Description:
-I'd like to track my cryptocurrency portfolio alongside
-traditional investments.
+I'd like to connect my bank account and see my transactions
+already entered, without retyping them by hand.
 
 Use case:
-I hold Bitcoin and Ethereum and want to see them in my
-total investment portfolio with automatic price updates.
+Every evening I type in 5-10 expenses from my account: it is
+tedious and I sometimes skip some.
 
-Priority: Medium - I currently track this in a separate app
+Priority: Medium - today I use the file import once a month
 
-Similar to: Coinbase portfolio view
+Similar to: the transaction import in other budgeting apps
 ```
 
 ---
@@ -195,7 +195,7 @@ A few things that cannot be provided:
 
 - Financial advice or tax guidance
 - Recovery of data from deleted accounts; deletions are permanent
-- Access to your personal data; it is encrypted and private
+- Handling your personal data on your behalf. Your data lives in Google's Firebase database (region europe-west3, Frankfurt) and is encrypted at rest, not end-to-end. The database rules let each account read only its own data and the app has no admin panel, but whoever manages the Firebase project can, technically, access the database from the Firebase console
 - Guarantees that a specific feature will ship
 - 24/7 support; this is a solo project
 

@@ -16,14 +16,22 @@ Una web app gratuita per tenere traccia di spese, entrate, budget, investimenti 
 ![Licenza: proprietaria](https://img.shields.io/badge/licenza-proprietaria-lightgrey)
 ![JavaScript](https://img.shields.io/badge/javascript-ES2022%2C%20senza%20framework-f7df1e)
 ![Firebase](https://img.shields.io/badge/backend-Firebase-ffca28)
-![PWA](https://img.shields.io/badge/PWA-installabile-5a0fc8)
+![App installabile](https://img.shields.io/badge/app-installabile-5a0fc8)
 ![Lingue](https://img.shields.io/badge/lingue-IT%20%7C%20EN-009246)
 
 [Apri l'app](https://financial-management-by-bonn.web.app) · [Prova la demo](https://financial-management-by-bonn.web.app) · [Leggi la guida utente](./USER_GUIDE_IT.md)
 
-Budgee è una Progressive Web App (PWA) per le finanze personali. Registri spese ed entrate, imposti budget mensili, segui investimenti, crypto e finanziamenti, conservi i documenti finanziari su Google Drive e fissi obiettivi di risparmio, dal telefono o dal computer, con gli stessi dati su ogni dispositivo.
+Budgee è un'app per le finanze personali che si apre dal browser e si installa sul telefono o sul computer come un'app qualsiasi, senza passare da uno store. Registri spese ed entrate, imposti budget mensili, segui investimenti, crypto e finanziamenti, conservi i documenti finanziari su Google Drive e fissi obiettivi di risparmio, dal telefono o dal computer, con gli stessi dati su ogni dispositivo.
 
-È nata per chi tiene i conti su un quaderno o su un foglio di calcolo disordinato e vuole qualcosa di più semplice senza rinunciare al dettaglio. Niente abbonamento, niente versione premium, niente pubblicità. Funziona offline e si sincronizza quando torna la connessione, e tiene un backup settimanale sul tuo Google Drive.
+È nata per chi tiene i conti su un quaderno o su un foglio di calcolo disordinato e vuole qualcosa di più semplice senza rinunciare al dettaglio. Niente abbonamento, niente versione premium, niente pubblicità. Funziona offline e si sincronizza quando torna la connessione, e tiene un backup settimanale sul tuo Google Drive. È il progetto di una sola persona, Andrea Bonacci.
+
+## Inizia in 3 passi
+
+1. Apri [financial-management-by-bonn.web.app](https://financial-management-by-bonn.web.app).
+2. Registrati con email e password, oppure premi **Prova la demo** nella schermata di accesso per guardarti intorno con dati di esempio, senza registrarti.
+3. Aggiungi la tua prima spesa: importo, categoria, data e metodo di pagamento.
+
+Per installarla sul telefono o sul computer vedi [Installazione](#installazione); ogni sezione è spiegata nella [guida utente](./USER_GUIDE_IT.md).
 
 ## In pratica
 
@@ -39,8 +47,7 @@ Per provarla senza registrarti, apri [financial-management-by-bonn.web.app](http
 
 ## Indice
 
-- [Stack tecnologico](#stack-tecnologico)
-- [Architettura](#architettura)
+- [Inizia in 3 passi](#inizia-in-3-passi)
 - [Installazione](#installazione)
 - [Funzionalità](#funzionalità)
   - [Orientarsi](#orientarsi)
@@ -63,72 +70,25 @@ Per provarla senza registrarti, apri [financial-management-by-bonn.web.app](http
   - [Transazioni ricorrenti](#transazioni-ricorrenti)
   - [Analisi e confronto anno su anno](#analisi-e-confronto-anno-su-anno)
   - [Esplorare i grafici trascinando](#esplorare-i-grafici-trascinando)
-  - [Spese detraibili](#spese-detraibili)
+  - [Spese deducibili e detraibili](#spese-deducibili-e-detraibili)
   - [Documenti e backup settimanale](#documenti-e-backup-settimanale)
   - [Documenti per il commercialista](#documenti-per-il-commercialista)
   - [I tuoi dati e la tua privacy](#i-tuoi-dati-e-la-tua-privacy)
   - [Lingue, tema e mobile](#lingue-tema-e-mobile)
   - [Quando esce una nuova versione](#quando-esce-una-nuova-versione)
   - [Budgee per gli assistenti AI (MCP)](#budgee-per-gli-assistenti-ai-mcp)
+- [Per chi è tecnico](#per-chi-è-tecnico)
+  - [Stack tecnologico](#stack-tecnologico)
+  - [Architettura](#architettura)
 - [Come contribuire](#come-contribuire)
 - [Team e maintainer](#team-e-maintainer)
 - [Sicurezza](#sicurezza)
 - [Licenza](#licenza)
 - [Supporta il progetto](#supporta-il-progetto)
 
-## Stack tecnologico
-
-| Livello | Tecnologia |
-|---------|-----------|
-| Frontend | JavaScript puro (moduli ES, nessun framework), HTML5, CSS3 con custom properties |
-| Grafici | Chart.js, servito dal dominio dell'app |
-| Backend | Firebase Authentication, Firestore e Hosting. Nessun codice lato server proprio: la logica gira nel browser e le security rules di Firestore sono l'unico confine di fiducia |
-| Offline | Service Worker con cache Network-First, più la cache locale dell'SDK di Firestore |
-| Archiviazione | Transazioni suddivise in documenti mensili, così un account continua a crescere oltre il limite di dimensione di un singolo record |
-| Documenti e backup | Google Drive API con OAuth 2.0 |
-| Scansione scontrini | Google Gemini, con una chiave API fornita dall'utente |
-| Dati di mercato | Tassi di cambio da exchangerate-api.com, prezzi crypto da CoinGecko |
-| Import ed export | SheetJS per Excel, fflate per gli archivi ZIP |
-
-## Architettura
-
-```mermaid
-flowchart LR
-    user(["Tu, da telefono o computer"])
-    subgraph device["Il tuo browser"]
-        app["Budgee PWA<br/>tutta la logica"]
-        sw["Service Worker<br/>e cache locale"]
-    end
-    subgraph firebase["Firebase"]
-        auth["Authentication"]
-        db[("Firestore<br/>uno spazio per utente")]
-        rules{{"Security rules"}}
-    end
-    drive["Il tuo Google Drive<br/>documenti e backup"]
-    services["Gemini, CoinGecko,<br/>tassi di cambio"]
-
-    user --> app
-    app <--> sw
-    app --> auth
-    app --> rules --> db
-    app -. "solo se lo colleghi" .-> drive
-    app -. "su richiesta" .-> services
-
-    classDef client fill:#dcfce7,stroke:#15803d,color:#14532d
-    classDef cloud fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
-    classDef guard fill:#fef3c7,stroke:#b45309,color:#78350f
-    classDef external fill:#f3f4f6,stroke:#6b7280,color:#1f2937
-    class app,sw client
-    class auth,db cloud
-    class rules guard
-    class drive,services external
-```
-
-Tutto ciò che vedi è calcolato nel browser. Firestore conserva i tuoi dati e le sue regole decidono chi può leggerli; i servizi tratteggiati vengono chiamati solo per la funzione che li richiede: Drive quando lo colleghi, Gemini quando scansioni uno scontrino con la tua chiave, CoinGecko quando hai delle crypto, i tassi di cambio quando usi più di una valuta.
-
 ## Installazione
 
-Budgee è una web app ospitata: da questo repository non c'è niente da scaricare.
+Budgee è una web app ospitata: da questo repository non c'è niente da scaricare. I [tre passi in cima](#inizia-in-3-passi) bastano per cominciare; qui c'è il dettaglio.
 
 1. Apri [financial-management-by-bonn.web.app](https://financial-management-by-bonn.web.app) in Chrome, Safari, Firefox o Edge.
 2. Premi **Registrati**, inserisci email e password e accetta i termini d'uso. Clicca il link nell'email di verifica per attivare l'account.
@@ -148,7 +108,7 @@ La [guida utente](./USER_GUIDE_IT.md) percorre ogni sezione passo per passo.
 
 Le schede in alto portano alle sezioni: Spese, Entrate, Risparmi, Categorie, Investimenti, Finanziamenti, Conti aperti, Budget e Documenti. Ogni sezione si apre con la stessa barra delle azioni: aggiungi, scansiona, importa, cerca, scegli quali blocchi vedere e gestisci le voci ricorrenti.
 
-Il menu **Profilo** in alto a destra raccoglie quella che prima era una fila di icone: il tuo profilo, la nazione principale, la valuta, la lingua, il tema chiaro o scuro, la guida e l'uscita. Accanto c'è il saldo dei buoni pasto, per chi li usa.
+Il menu **Profilo** in alto a destra raccoglie il tuo profilo, la nazione principale, la valuta, la lingua, il tema chiaro o scuro, la guida e l'uscita. Accanto c'è il saldo dei buoni pasto, per chi li usa.
 
 ![Il menu Profilo](./docs/screenshots/it/20-menu-profilo.png)
 
@@ -187,7 +147,7 @@ Per ogni transazione puoi indicare:
 - Il metodo di pagamento: contanti, carta o app, assegno, bonifico, crypto, addebito diretto per le spese, voucher per le entrate, buono pasto per entrambe. È obbligatorio quando compili il form a mano e arriva preselezionato con il metodo che usi di solito per quella categoria
 - Il paese in cui hai speso, se diverso da casa
 - Un collegamento a una rata di finanziamento o a un investimento, dietro un interruttore così il form resta corto quando non serve
-- Il flag di spesa detraibile e una frequenza di ricorrenza
+- Il flag di spesa deducibile o detraibile e una frequenza di ricorrenza
 
 Altre cose che puoi fare:
 
@@ -305,7 +265,7 @@ Un investimento crypto è un registro di acquisti, non un importo unico. Ogni lo
 *Valore di mercato, variazione del giorno e plusvalenza latente vengono dal prezzo corrente; il grafico confronta la posizione con quanto è costata.*
 
 - Il prezzo arriva da CoinGecko e porta sempre l'ora in cui è stato letto. Un prezzo più vecchio di dieci minuti si mostra con la sua data, e un prezzo che non è stato possibile leggere non viene mai sostituito da una stima. Un pulsante ne chiede uno aggiornato.
-- Una vendita parziale si registra dalla scheda. La plusvalenza realizzata è mostrata per anno con due criteri affiancati, LIFO e costo medio, perché su una vendita parziale possono divergere e avere perfino segno opposto. La pagina dichiara che il numero è indicativo e non è una dichiarazione fiscale.
+- Una vendita parziale si registra dalla scheda. La plusvalenza realizzata è mostrata per anno con due criteri di calcolo affiancati: LIFO, che considera vendute per prime le quote comprate per ultime, e costo medio, che usa il prezzo medio di tutti gli acquisti. Su una vendita parziale i due risultati possono divergere e avere perfino segno opposto. La pagina dichiara che il numero è indicativo e non è una dichiarazione fiscale.
 - Ciò che l'app conta come investito è quanto hai pagato, mai il valore di mercato, e le plusvalenze non entrano in nessun totale: il tuo patrimonio non oscilla con il prezzo del bitcoin.
 - La posizione viaggia nell'esportazione CSV.
 
@@ -345,21 +305,21 @@ Ogni importo della tabella apre le spese che lo compongono, e ciascuna si può m
 
 ### Esplorare i grafici trascinando
 
-Sui grafici a linea con il tempo in orizzontale (andamento delle spese e delle entrate, cumulati, risparmi, posizione crypto) trascini il dito o il mouse lungo il grafico: un cursore si ferma sui punti reali e sotto il grafico compaiono i valori di quel punto. Si parte dal punto più recente. Dove un clic sul punto apriva il dettaglio, ora c'è un bottone sotto il grafico.
+Sui grafici a linea con il tempo in orizzontale (andamento delle spese e delle entrate, cumulati, risparmi, posizione crypto) trascini il dito o il mouse lungo il grafico: un cursore si ferma sui punti reali e sotto il grafico compaiono i valori di quel punto. Si parte dal punto più recente. Sui grafici che hanno un dettaglio, un bottone sotto il grafico apre quello del punto scelto.
 
 ![Lo slider su un grafico](./docs/screenshots/it/32-slider-grafico.png)
 
-### Spese detraibili
+### Spese deducibili e detraibili
 
-Segna le spese come detraibili mentre le registri, vedile per anno fiscale con la ripartizione per categoria, aggiungi detraibili che non hanno una spesa corrispondente, e trova già segnate le detraibili ricorrenti.
+Segna le spese come deducibili o detraibili mentre le registri, vedile per anno fiscale con la ripartizione per categoria, aggiungi voci che non hanno una spesa corrispondente, e trova già segnate quelle ricorrenti.
 
-Ogni voce detraibile può avere un **tipo fiscale**, scelto da un elenco (spese sanitarie, previdenza e altri). Budgee lo propone quando riconosce una categoria sanitaria o un fondo pensione collegato, e tu lo confermi o lo cambi. Il riepilogo dell'anno raggruppa le voci per tipo e mostra i tetti annuali. È un'indicazione: non è una dichiarazione dei redditi, e Budgee non conosce il tuo reddito, quindi non calcola imposte né detrazioni.
+Le due parole non sono sinonimi. Una **deduzione** abbassa il reddito su cui si calcolano le imposte (per esempio i contributi previdenziali); una **detrazione** abbassa direttamente l'imposta da pagare (per esempio il 19% delle spese sanitarie). Ogni voce può avere un **tipo fiscale**, scelto da un elenco (spese sanitarie, previdenza e altri), e ogni tipo è una deduzione o una detrazione. Budgee lo propone quando riconosce una categoria sanitaria o un fondo pensione collegato, e tu lo confermi o lo cambi. Il riepilogo dell'anno raggruppa le voci per tipo e mostra i tetti annuali e, dove non c'è un tetto, la percentuale di deduzione o detrazione. È un'indicazione: non è una dichiarazione dei redditi, e Budgee non conosce il tuo reddito, quindi non calcola le imposte né quanto deduzioni e detrazioni le abbassano.
 
 ![Il riepilogo per tipo fiscale](./docs/screenshots/it/33-tipi-fiscali.png)
 
 ### Documenti e backup settimanale
 
-La scheda Documenti collega Google Drive: 32 cartelle predefinite (buste paga, fatture, referti, contratti, assicurazioni, tasse, veicoli e altro), organizzate per anno, tradotte nella tua lingua, aperte con un clic. L'accesso passa da OAuth 2.0; Budgee vede solo i file che ha creato.
+La scheda Documenti collega Google Drive: 32 cartelle predefinite (buste paga, fatture, referti, contratti, assicurazioni, tasse, veicoli e altro), organizzate per anno, tradotte nella tua lingua, aperte con un clic. L'accesso passa dal tuo account Google, e Budgee vede solo i file che ha creato lui.
 
 ![La scheda Documenti](./docs/screenshots/it/22-documenti.png)
 
@@ -371,12 +331,13 @@ Nel periodo delle tasse la parte difficile è ricordarsi cosa consegnare. La pro
 
 ![La procedura per il commercialista](./docs/screenshots/it/23-wizard-fiscale.png)
 
-Ne esce un unico ZIP con i documenti che hai scelto, le spese detraibili dell'anno con i totali, l'elenco di ciò che manca (obbligatorio separato dal facoltativo), una nota sulle spese detraibili pagate in contanti, e l'elenco delle cose che non stanno in una cartella, come il tuo IBAN, nominate senza essere incluse. La procedura segue le regole italiane per l'anno fiscale che scegli, e un avviso in cima ricorda che gli importi sono stime che un commercialista deve verificare.
+Ne esce un unico ZIP con i documenti che hai scelto, le spese deducibili e detraibili dell'anno con i totali, l'elenco di ciò che manca (obbligatorio separato dal facoltativo), una nota sulle spese deducibili e detraibili pagate in contanti, e l'elenco delle cose che non stanno in una cartella, come il tuo IBAN, nominate senza essere incluse. La procedura segue le regole italiane per l'anno fiscale che scegli, e un avviso in cima ricorda che gli importi sono stime che un commercialista deve verificare.
 
 ### I tuoi dati e la tua privacy
 
 ![La schermata del profilo](./docs/screenshots/it/21-profilo-privacy.png)
 
+- **Dove stanno i dati.** Su Google Firebase (Firestore), nella regione europe-west3, cioè Francoforte, in Germania. Sono cifrati sui server di Google ma non end-to-end: la cifratura end-to-end è quella in cui solo tu puoi leggere i dati.
 - **Porta via tutto.** Un pulsante scarica l'intero account come ZIP: un JSON completo più un CSV per sezione, letti dal database e non dalla memoria. La chiave API di Gemini resta fuori di proposito.
 - **Elimina l'account del tutto.** L'eliminazione passa da ogni parte dell'account e chiede la password. Se si interrompe, l'accesso successivo la riprende dal punto in cui si era fermata.
 - **Leggi cosa viene raccolto.** L'[informativa privacy](https://financial-management-by-bonn.web.app/src/pages/privacy.html), in italiano e in inglese, è raggiungibile dalla schermata di accesso, perché la raccolta comincia quando ti registri.
@@ -418,7 +379,7 @@ All'apertura Budgee controlla se è stata pubblicata una versione nuova e chiede
 
 ### Budgee per gli assistenti AI (MCP)
 
-Un piccolo programma che gira sul tuo computer permette a un assistente AI compatibile con MCP (Claude Code, Claude Desktop e altri) di rispondere a domande sui tuoi dati Budgee. Non c'è un server Budgee in mezzo: il programma entra in Firebase con il tuo account, legge solo i dati di quell'account e applica le stesse regole di sicurezza dell'app. È in sola lettura: non scrive mai, non legge i prezzi di mercato, non converte le valute (gli importi restano per valuta) e riporta gli investimenti al costo di carico, mai al valore di mercato.
+Funzione per utenti avanzati. Un piccolo programma che gira sul tuo computer permette a un assistente AI compatibile con MCP (Claude Code, Claude Desktop e altri) di rispondere a domande sui tuoi dati Budgee. Non c'è un server Budgee in mezzo: il programma entra in Firebase con il tuo account, legge solo i dati di quell'account e applica le stesse regole di sicurezza dell'app. È in sola lettura: non scrive mai, non legge i prezzi di mercato, non converte le valute (gli importi restano per valuta) e riporta gli investimenti al costo di carico, mai al valore di mercato.
 
 Sei strumenti:
 
@@ -431,7 +392,7 @@ Sei strumenti:
 
 Esempi di domande: quanto ho speso a ottobre e in quali categorie? Quali spese ho registrato nella categoria Alimentari a novembre? Quanto mi resta da pagare sul mutuo? Quali ricorrenze ho attive? Quanto ho investito in totale?
 
-Servono Node.js 20 o successivo e Linux o macOS (su Windows dentro WSL). Il conto deve usare il formato a mesi: si converte da solo la prima volta che apri l'app dopo il 22 settembre 2026, altrimenti gli strumenti rispondono `NOT_MIGRATED` e basta aprire l'app una volta.
+Servono Node.js 20 o successivo e Linux o macOS (su Windows dentro WSL). Il conto deve usare il formato a mesi: si converte da solo la prima volta che apri l'app, altrimenti gli strumenti rispondono `NOT_MIGRATED` e basta aprire l'app una volta.
 
 ```bash
 mkdir -p ~/.local/share/budgee-mcp && cd ~/.local/share/budgee-mcp
@@ -441,7 +402,7 @@ sha256sum -c budgee-mcp.mjs.sha256      # macOS: shasum -a 256 -c budgee-mcp.mjs
 node budgee-mcp.mjs init
 ```
 
-`init` chiede email e password di Budgee (la password non si vede mentre la scrivi), prova l'accesso, salva il file delle credenziali leggibile solo da te e stampa il comando `claude mcp add` da copiare; mostra anche un esempio di configurazione per Claude Desktop.
+`init` chiede email e password di Budgee (la password non si vede mentre la scrivi), prova l'accesso, salva il file delle credenziali leggibile solo da te e stampa il comando `claude mcp add` da copiare; per gli altri assistenti MCP, come Claude Desktop, stampa i tre valori da inserire: comando, argomento e variabile.
 
 Da sapere prima di usarlo:
 
@@ -452,13 +413,68 @@ Da sapere prima di usarlo:
 
 Installazione passo per passo, aggiornamento, codici d'errore e uso nella [guida utente, capitolo "Budgee e gli assistenti AI (MCP)"](./USER_GUIDE_IT.md#23-budgee-e-gli-assistenti-ai-mcp).
 
+## Per chi è tecnico
+
+Questa parte racconta come è fatta Budgee e non serve per usarla. Il codice sorgente è privato: qui ci sono le scelte, non il codice.
+
+### Stack tecnologico
+
+| Livello | Tecnologia |
+|---------|-----------|
+| Frontend | JavaScript puro (moduli ES, nessun framework), HTML5, CSS3 con custom properties |
+| Grafici | Chart.js, servito dal dominio dell'app |
+| Dati | Firestore nella regione europe-west3 (Francoforte, Germania) |
+| Backend | Firebase Authentication, Firestore e Hosting. Nessun codice lato server proprio: la logica gira nel browser e le security rules di Firestore sono l'unico confine di fiducia |
+| Offline | Service Worker con cache Network-First, più la cache locale dell'SDK di Firestore |
+| Archiviazione | Transazioni suddivise in documenti mensili, così un account continua a crescere oltre il limite di dimensione di un singolo record |
+| Documenti e backup | Google Drive API con OAuth 2.0 |
+| Scansione scontrini | Google Gemini, con una chiave API fornita dall'utente |
+| Dati di mercato | Tassi di cambio da exchangerate-api.com, prezzi crypto da CoinGecko |
+| Import ed export | SheetJS per Excel, fflate per gli archivi ZIP |
+
+### Architettura
+
+```mermaid
+flowchart LR
+    user(["Tu, da telefono o computer"])
+    subgraph device["Il tuo browser"]
+        app["Budgee PWA<br/>tutta la logica"]
+        sw["Service Worker<br/>e cache locale"]
+    end
+    subgraph firebase["Firebase"]
+        auth["Authentication"]
+        db[("Firestore<br/>uno spazio per utente")]
+        rules{{"Security rules"}}
+    end
+    drive["Il tuo Google Drive<br/>documenti e backup"]
+    services["Gemini, CoinGecko,<br/>tassi di cambio"]
+
+    user --> app
+    app <--> sw
+    app --> auth
+    app --> rules --> db
+    app -. "solo se lo colleghi" .-> drive
+    app -. "su richiesta" .-> services
+
+    classDef client fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef cloud fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+    classDef guard fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef external fill:#f3f4f6,stroke:#6b7280,color:#1f2937
+    class app,sw client
+    class auth,db cloud
+    class rules guard
+    class drive,services external
+```
+
+Tutto ciò che vedi è calcolato nel browser. Firestore conserva i tuoi dati e le sue regole decidono chi può leggerli; i servizi tratteggiati vengono chiamati solo per la funzione che li richiede: Drive quando lo colleghi, Gemini quando scansioni uno scontrino con la tua chiave, CoinGecko quando hai delle crypto, i tassi di cambio quando usi più di una valuta.
+
 ## Come contribuire
 
 Il codice sorgente è privato, quindi i contributi arrivano come feedback. La [guida al feedback](./FEEDBACK_IT.md) spiega come segnalare un bug in modo che si possa agire, chiedere una funzione o chiedere supporto. Contatto rapido: andreabonacci95@protonmail.com
 
 ## Team e maintainer
 
-Sviluppata e mantenuta da Andrea Bonacci - [github.com/AndreaBonn](https://github.com/AndreaBonn)
+Budgee è un progetto solista: la sviluppa e la mantiene una sola persona, Andrea Bonacci - [github.com/AndreaBonn](https://github.com/AndreaBonn)
 
 ## Sicurezza
 

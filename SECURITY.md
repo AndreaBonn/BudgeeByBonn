@@ -8,6 +8,20 @@
 
 ---
 
+## In short
+
+For non-technical readers, in five points:
+
+- **Where the data is**: in Google's Firebase database, in the europe-west3 region, in Frankfurt (Germany).
+- **Who can read it**: each account reads only its own data, and the app has no admin panel. Technically, though, whoever manages the Firebase project can access the database from the Firebase console.
+- **Encryption**: data is encrypted on Google's servers (at rest) and on its way to the app, but not end-to-end: it is not encrypted in a way that only you can read it.
+- **Staying signed in**: you stay signed in until you sign out from the Profile menu. There is no automatic sign-out after inactivity, so on a shared device sign out when you are done.
+- **If you find a security issue**: write privately to [andreabonacci95@protonmail.com](mailto:andreabonacci95@protonmail.com) (details at the bottom, in [Reporting a vulnerability](#reporting-a-vulnerability)).
+
+The rest of the document is technical.
+
+---
+
 This document describes the security measures in place in Budgee. Budgee handles sensitive financial information, so security choices are written down in the open and kept up to date.
 
 ---
@@ -44,7 +58,7 @@ Budgee uses Firebase Authentication for all account management.
 ### Session management
 
 - Sessions are managed by Firebase with JWT tokens.
-- Sessions expire automatically following Firebase's policies.
+- You stay signed in until you sign out from the Profile menu: there is no automatic sign-out after inactivity. On a shared device, sign out when you are done.
 - Logout clears local data: session tokens, cached data and user preferences.
 
 ### Account deletion
@@ -74,7 +88,7 @@ The acceptance is recorded, and the record is built so that nobody can alter it 
 - the document id is `<document>-<version>`, so re-accepting the same version cannot produce a second record;
 - the rules pin the exact key set, the document name, the version format and a non-empty locale, so the stored shape cannot drift from what the reader expects.
 
-What this proves, stated without overselling it: that an authenticated registration accepted a specific version of the text, at a moment it could not pick, and that nobody rewrote it afterwards. Not who was at the keyboard, and not what they read. It is a click-wrap, not a signature.
+What this proves, stated without overselling it: that an authenticated registration accepted a specific version of the text, at a moment it could not pick, and that nobody rewrote it afterwards. Not who was at the keyboard, and not what they read. It is a click-wrap (the "I agree" box you tick online), not a signature.
 
 ---
 
@@ -92,7 +106,7 @@ What this proves, stated without overselling it: that an authenticated registrat
 Per-user data is isolated:
 
 - Database security rules require that you can only read and write your own data.
-- There is no admin panel that exposes other users' data.
+- There is no admin panel in the app that exposes other users' data. What remains is the technical access of whoever manages the Firebase project, from the Firebase console.
 - Every database operation checks the authenticated user's identity before proceeding.
 
 ### Sensitive token handling

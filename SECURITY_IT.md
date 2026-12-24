@@ -8,6 +8,20 @@
 
 ---
 
+## In breve
+
+Per chi non è tecnico, in cinque punti:
+
+- **Dove sono i dati**: nel database Firebase di Google, nella regione europe-west3, a Francoforte (Germania).
+- **Chi può leggerli**: ogni account legge solo i propri dati e l'app non ha un pannello amministrativo. Tecnicamente, però, chi gestisce il progetto Firebase può accedere al database dalla console di Firebase.
+- **Cifratura**: i dati sono cifrati sui server di Google (a riposo) e nel viaggio verso l'app, ma non end-to-end: non sono cifrati in modo che solo tu possa leggerli.
+- **Accesso**: resti connesso finché non esci dal menu Profilo. Non c'è disconnessione automatica per inattività, quindi su un dispositivo condiviso esci a fine uso.
+- **Se trovi un problema di sicurezza**: scrivi in privato ad [andreabonacci95@protonmail.com](mailto:andreabonacci95@protonmail.com) (dettagli in fondo, in [Segnalare una vulnerabilità](#segnalare-una-vulnerabilità)).
+
+Il resto del documento è tecnico.
+
+---
+
 Questo documento descrive le misure di sicurezza in vigore in Budgee. L'app gestisce informazioni finanziarie sensibili, quindi le scelte di sicurezza sono scritte in chiaro e tenute aggiornate.
 
 ---
@@ -44,7 +58,7 @@ Budgee usa Firebase Authentication per la gestione degli account.
 ### Gestione delle sessioni
 
 - Le sessioni sono gestite da Firebase con token JWT.
-- Le sessioni scadono in automatico secondo le policy Firebase.
+- Si resta connessi finché non si esce dal menu Profilo: non c'è disconnessione automatica per inattività. Su un dispositivo condiviso conviene uscire a fine uso.
 - Il logout cancella i dati locali: token di sessione, dati in cache e preferenze utente.
 
 ### Eliminazione account
@@ -74,7 +88,7 @@ L'accettazione viene registrata, e il record è costruito perché nessuno lo pos
 - l'identificativo del documento è `<documento>-<versione>`, quindi riaccettare la stessa versione non produce un secondo record;
 - le regole fissano l'insieme esatto delle chiavi, il nome del documento, il formato della versione e una lingua non vuota, così la forma salvata non può divergere da quella che il lettore si aspetta.
 
-Cosa questo dimostra, detto senza gonfiarlo: che una registrazione autenticata ha accettato una versione precisa del testo, in un momento che non ha scelto, e che nessuno l'ha riscritta dopo. Non chi fosse alla tastiera, e non cosa abbia letto. È un click-wrap, non una firma.
+Cosa questo dimostra, detto senza gonfiarlo: che una registrazione autenticata ha accettato una versione precisa del testo, in un momento che non ha scelto, e che nessuno l'ha riscritta dopo. Non chi fosse alla tastiera, e non cosa abbia letto. È un click-wrap (la casella "accetto" che si spunta online), non una firma.
 
 ---
 
@@ -92,7 +106,7 @@ Cosa questo dimostra, detto senza gonfiarlo: che una registrazione autenticata h
 I dati di ogni utente sono isolati:
 
 - Le regole di sicurezza del database impongono che ogni utente possa leggere e scrivere solo i propri dati.
-- Non esiste un pannello di amministrazione che esponga i dati di altri utenti.
+- Non esiste un pannello di amministrazione nell'app che esponga i dati di altri utenti. Resta l'accesso tecnico di chi gestisce il progetto Firebase dalla console di Firebase.
 - Ogni operazione sul database verifica l'identità dell'utente autenticato prima di procedere.
 
 ### Gestione token sensibili

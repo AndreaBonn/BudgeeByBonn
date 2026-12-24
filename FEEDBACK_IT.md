@@ -81,19 +81,19 @@ Più la richiesta è concreta, più è utile.
 ### Esempio di richiesta
 
 ```
-Oggetto: [FUNZIONALITÀ] Aggiungere supporto per tracciamento criptovalute
+Oggetto: [FUNZIONALITÀ] Import automatico dei movimenti bancari
 
 Descrizione:
-Vorrei tracciare il mio portafoglio di criptovalute insieme
-agli investimenti tradizionali.
+Vorrei collegare il conto in banca e vedere i movimenti già
+inseriti, senza ricopiarli a mano.
 
 Caso d'uso:
-Possiedo Bitcoin ed Ethereum e vorrei vederli nel portafoglio
-investimenti complessivo con aggiornamenti automatici dei prezzi.
+Ogni sera inserisco a mano 5-10 spese dal conto: è noioso
+e a volte ne salto qualcuna.
 
-Priorità: Media - attualmente li traccio in un'app separata
+Priorità: Media - oggi uso l'import da file una volta al mese
 
-Simile a: vista portafoglio di Coinbase
+Simile a: l'import dei movimenti di altre app di budget
 ```
 
 ---
@@ -193,7 +193,7 @@ Alcune cose non possono essere offerte:
 
 - Consulenza finanziaria o fiscale
 - Recupero dati da account eliminati; l'eliminazione è definitiva
-- Accesso ai tuoi dati personali; sono cifrati e privati
+- Intervenire sui tuoi dati personali. I dati stanno nel database Firebase di Google (regione europe-west3, Francoforte) e sono cifrati a riposo, non end-to-end. Le regole del database fanno leggere a ogni account solo i propri dati e l'app non ha un pannello amministrativo, ma chi gestisce il progetto Firebase può, tecnicamente, accedere al database dalla console di Firebase
 - Garanzia che una specifica funzionalità verrà rilasciata
 - Supporto 24/7; è un progetto solista
 
