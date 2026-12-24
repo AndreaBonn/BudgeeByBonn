@@ -76,7 +76,7 @@ Per provarla senza registrarti, apri [financial-management-by-bonn.web.app](http
   - [I tuoi dati e la tua privacy](#i-tuoi-dati-e-la-tua-privacy)
   - [Lingue, tema e mobile](#lingue-tema-e-mobile)
   - [Quando esce una nuova versione](#quando-esce-una-nuova-versione)
-  - [Budgee per gli assistenti AI (MCP)](#budgee-per-gli-assistenti-ai-mcp)
+  - [Budgee per gli assistenti AI (MCP), un caso di studio](#budgee-per-gli-assistenti-ai-mcp-un-caso-di-studio)
 - [Per chi è tecnico](#per-chi-è-tecnico)
   - [Stack tecnologico](#stack-tecnologico)
   - [Architettura](#architettura)
@@ -377,42 +377,11 @@ Sul telefono le sezioni passano a una barra in basso: Spese, Entrate, Risparmi e
 
 All'apertura Budgee controlla se è stata pubblicata una versione nuova e chiede: aggiorna ora o più tardi. Finché non accetti resti sulla versione che hai aperto, così l'app non cambia sotto le tue mani mentre inserisci una spesa.
 
-### Budgee per gli assistenti AI (MCP)
+### Budgee per gli assistenti AI (MCP), un caso di studio
 
-Funzione per utenti avanzati. Un piccolo programma che gira sul tuo computer permette a un assistente AI compatibile con MCP (Claude Code, Claude Desktop e altri) di rispondere a domande sui tuoi dati Budgee. Non c'è un server Budgee in mezzo: il programma entra in Firebase con il tuo account, legge solo i dati di quell'account e applica le stesse regole di sicurezza dell'app. È in sola lettura: non scrive mai, non legge i prezzi di mercato, non converte le valute (gli importi restano per valuta) e riporta gli investimenti al costo di carico, mai al valore di mercato.
+Uno strumento personale, non distribuito. Accanto all'app ho costruito un piccolo server MCP in sola lettura che permette al mio assistente AI di rispondere a domande sui miei dati Budgee: riepilogo del mese, transazioni, spese per categoria, ricorrenze, finanziamenti, investimenti e totali mese per mese su un intervallo. Entra in Firebase con il mio account e applica le stesse regole di sicurezza dell'app. Non scrive mai, tiene gli importi per valuta e riporta gli investimenti al costo di carico, mai al valore di mercato.
 
-Sette strumenti:
-
-- `month_summary`: entrate, spese, saldo, spese per categoria e budget di un mese
-- `list_transactions`: l'elenco di spese ed entrate, filtrabile per date, categoria e tipo
-- `spending_by_category`: le spese per categoria in un periodo
-- `list_recurring`: le spese e le entrate ricorrenti
-- `list_financings`: i finanziamenti, con rate pagate e residuo
-- `list_investments`: gli investimenti, con il costo di carico
-- `monthly_totals`: entrate, spese, saldo e numero di voci di ogni mese di un intervallo fino a 36 mesi, in una chiamata sola
-
-Esempi di domande: quanto ho speso a ottobre e in quali categorie? Quali spese ho registrato nella categoria Alimentari a novembre? Quanto mi resta da pagare sul mutuo? Quali ricorrenze ho attive? Quanto ho investito in totale? Com'è andata la spesa mese per mese nel 2025?
-
-Servono Node.js 20 o successivo e Linux o macOS (su Windows dentro WSL). Il conto deve usare il formato a mesi: si converte da solo la prima volta che apri l'app, altrimenti gli strumenti rispondono `NOT_MIGRATED` e basta aprire l'app una volta.
-
-```bash
-mkdir -p ~/.local/share/budgee-mcp && cd ~/.local/share/budgee-mcp
-curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs
-curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs.sha256
-sha256sum -c budgee-mcp.mjs.sha256      # macOS: shasum -a 256 -c budgee-mcp.mjs.sha256
-node budgee-mcp.mjs init
-```
-
-`init` chiede email e password di Budgee (la password non si vede mentre la scrivi), prova l'accesso, salva il file delle credenziali leggibile solo da te e stampa il comando `claude mcp add` da copiare; per gli altri assistenti MCP, come Claude Desktop, stampa i tre valori da inserire: comando, argomento e variabile.
-
-Da sapere prima di usarlo:
-
-- il file delle credenziali contiene la password di Budgee in chiaro sul disco, protetta solo dai permessi del file
-- l'accesso che concede potrebbe anche scrivere: il limite di sola lettura sta nel codice del programma e nei suoi test, non nel database
-- un assistente che legge le tue finanze e può anche mandare email o navigare potrebbe farle uscire se una pagina o una mail malevola glielo chiede: usa Budgee solo nelle conversazioni di cui ti fidi e tieni attiva la conferma sugli strumenti che mandano qualcosa all'esterno
-- dopo un accesso fallito (`AUTH_FAILED`) rilancia `init` con i dati giusti e riavvia l'assistente: il programma già avviato non ritenta per 5 minuti
-
-Installazione passo per passo, aggiornamento, codici d'errore e uso nella [guida utente, capitolo "Budgee e gli assistenti AI (MCP)"](./USER_GUIDE_IT.md#23-budgee-e-gli-assistenti-ai-mcp).
+Non è pubblicato, non è pacchettizzato e non è supportato per altri utenti: è descritto qui come esempio di ciò che il modello dati di Budgee rende possibile, non come qualcosa da installare.
 
 ## Per chi è tecnico
 
@@ -483,7 +452,7 @@ L'inventario dettagliato delle misure di sicurezza, e come segnalare una vulnera
 
 ## Licenza
 
-Proprietaria. La web app è gratuita per uso personale; il codice sorgente non viene distribuito. Vedi [LICENSE](./LICENSE). Il file del server MCP segue la sezione 9 del LICENSE: uso personale e non commerciale di copie non modificate. I componenti di terzi che contiene sono elencati in `THIRD_PARTY_LICENSES.txt`, allegato a ogni release.
+Proprietaria. La web app è gratuita per uso personale; il codice sorgente non viene distribuito. Vedi [LICENSE](./LICENSE).
 
 ## Supporta il progetto
 

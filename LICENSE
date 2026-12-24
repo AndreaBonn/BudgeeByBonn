@@ -77,27 +77,5 @@ Copyright (c) 2025-2026 Andrea Bonacci. All rights reserved.
    This license shall be governed by and construed in accordance with the laws
    of Italy.
 
-
-9. BUDGEE MCP
-
-   "Budgee MCP" refers to the budgee-mcp.mjs file published in the releases
-   of https://github.com/AndreaBonn/BudgeeByBonn, which lets an AI assistant
-   read your own data from the Service.
-
-   You may download Budgee MCP and run unmodified copies of it on your own
-   devices, free of charge, for personal non-commercial purposes, with your
-   own account of the Service. Section 3 a) and b) do not prevent you from
-   reading the file to check what it does before running it.
-
-   You may NOT modify, redistribute, sell, or sublicense Budgee MCP, or use
-   it to access data that is not yours.
-
-   Budgee MCP includes third-party software that remains under its own
-   licenses, listed in the THIRD_PARTY_LICENSES.txt file published with each
-   release. Nothing in this license restricts the rights those licenses
-   grant.
-
-   Sections 5, 7 and 8 apply to Budgee MCP as they apply to the Service.
-
 For permissions beyond the scope of this license, contact:
 andreabonacci95@protonmail.com
