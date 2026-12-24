@@ -44,6 +44,8 @@ Per provarla senza registrarti, apri [financial-management-by-bonn.web.app](http
 - [Installazione](#installazione)
 - [Funzionalità](#funzionalità)
   - [Orientarsi](#orientarsi)
+  - [La Home](#la-home)
+  - [Modalità semplificata](#modalità-semplificata)
   - [Spese ed entrate](#spese-ed-entrate)
   - [Cercare, con le statistiche](#cercare-con-le-statistiche)
   - [Scansionare uno scontrino invece di digitarlo](#scansionare-uno-scontrino-invece-di-digitarlo)
@@ -53,18 +55,21 @@ Per provarla senza registrarti, apri [financial-management-by-bonn.web.app](http
   - [Budget](#budget)
   - [Risparmi](#risparmi)
   - [Investimenti](#investimenti)
+  - [Il portafoglio degli investimenti](#il-portafoglio-degli-investimenti)
   - [Portafoglio crypto](#portafoglio-crypto)
   - [Finanziamenti](#finanziamenti)
   - [Conti aperti](#conti-aperti)
   - [Obiettivi di risparmio](#obiettivi-di-risparmio)
   - [Transazioni ricorrenti](#transazioni-ricorrenti)
   - [Analisi e confronto anno su anno](#analisi-e-confronto-anno-su-anno)
+  - [Esplorare i grafici trascinando](#esplorare-i-grafici-trascinando)
   - [Spese detraibili](#spese-detraibili)
   - [Documenti e backup settimanale](#documenti-e-backup-settimanale)
   - [Documenti per il commercialista](#documenti-per-il-commercialista)
   - [I tuoi dati e la tua privacy](#i-tuoi-dati-e-la-tua-privacy)
   - [Lingue, tema e mobile](#lingue-tema-e-mobile)
   - [Quando esce una nuova versione](#quando-esce-una-nuova-versione)
+  - [Budgee per gli assistenti AI (MCP)](#budgee-per-gli-assistenti-ai-mcp)
 - [Come contribuire](#come-contribuire)
 - [Team e maintainer](#team-e-maintainer)
 - [Sicurezza](#sicurezza)
@@ -147,6 +152,31 @@ Il menu **Profilo** in alto a destra raccoglie quella che prima era una fila di 
 
 ![Il menu Profilo](./docs/screenshots/it/20-menu-profilo.png)
 
+Una volta entrato resti connesso fino a quando non esci tu dal menu Profilo: nessuna disconnessione per inattività.
+
+### La Home
+
+L'app si apre sulla Home, che risponde a due domande: quanto puoi ancora spendere questo mese e cosa scade nei prossimi giorni. Dall'alto in basso trovi:
+
+- la panoramica del mese, con quanto resta del budget e quanto puoi spendere al giorno per restare dentro
+- le schede di confronto, per esempio con lo stesso mese dell'anno scorso e con l'inizio dell'anno; un tocco su una scheda apre le voci che la compongono, divise per categoria
+- le scadenze in arrivo: ricorrenze e rate dei finanziamenti
+- le categorie a rischio, cioè quelle che hanno già superato l'80% del loro budget
+- le ultime spese e, in fondo, il report del periodo
+- i bottoni rapidi per aggiungere una spesa o un'entrata
+
+Le scorciatoie dell'app installata (tenendo premuta l'icona) aprono direttamente il form della spesa o dell'entrata, con il cursore sull'importo. Ogni blocco si può nascondere o riordinare da **Personalizza**.
+
+![La Home](./docs/screenshots/it/29-home.png)
+
+### Modalità semplificata
+
+Al primo avvio, prima del tutorial, Budgee chiede come vuoi usarla. La modalità semplificata mostra Home, Spese, Entrate e Finanziamenti, e i form senza i campi facoltativi; i metodi di pagamento diventano bottoni da toccare. Sono gli stessi dati della modalità completa: cambia solo quanto vedi, e puoi passare da una all'altra dal menu Profilo quando vuoi.
+
+Passando alla modalità completa, la Home elenca nella sezione **Da completare** le voci registrate in modalità semplificata a cui mancano dettagli (il paese, o una sottocategoria), così le completi con calma.
+
+![La modalità semplificata](./docs/screenshots/it/30-modalita-semplificata.png)
+
 ### Spese ed entrate
 
 Per ogni transazione puoi indicare:
@@ -165,6 +195,8 @@ Altre cose che puoi fare:
 - Trovare già selezionata la valuta dell'ultima volta: ogni form ha la sua memoria
 - Leggere statistiche dal vivo: media giornaliera, totale previsto a fine mese, giorno di spesa più alta
 - Seguire il mese su un calendario giornaliero e su un andamento cumulativo che disegna il budget del mese come una linea, così vedi il giorno in cui lo supererai
+- Vedere spese ed entrate cumulate nel tempo, con un menu per scegliere il periodo
+- Ritrovare in cima al campo del paese gli ultimi tre usati, per non cercarli ogni volta
 
 ![Calendario delle spese e andamento mensile](./docs/media/features/it/spese.gif)
 
@@ -224,6 +256,10 @@ Se li ricevi, porti in tasca una seconda valuta: denaro vero, spendibile solo in
 
 *Il saldo è ricavato dai tuoi movimenti a partire dalla cifra che hai dichiarato. Finché quella cifra non c'è, il pannello lo dice invece di mostrare uno zero che sembrerebbe un dato.*
 
+Una spesa si può pagare in parte con i buoni e in parte con un altro metodo: scelto il buono pasto, indichi se hai pagato tutto o solo una parte, la quota in buoni, e il resto lo registri con il metodo che hai usato. Un solo inserimento, e il saldo dei buoni scende solo della quota che hai indicato.
+
+Nella sezione dei buoni pasto vedi anche come entrano ed escono nel tempo, e per quanti mesi ti bastano al ritmo con cui li spendi. Medie e autonomia compaiono dopo due mesi completi di registrazioni.
+
 I buoni pasto restano fuori dalla liquidità: sommarli direbbe che quei soldi sono disponibili per l'affitto. Nei totali di periodo, nei budget e nei risparmi contano come qualsiasi altro movimento. Spegnere la funzione la nasconde senza cancellare niente.
 
 ### Budget
@@ -246,13 +282,19 @@ Il tuo portafoglio in un posto solo:
 - Importo investito, data di sottoscrizione, tasso, scadenza, rendimento atteso lordo e netto, rendimento effettivo, note
 - Dividendi, interessi e affitti collegati all'investimento che li ha prodotti; versamenti aggiuntivi collegati da una spesa
 - Lo storico dei movimenti di ogni investimento, ciascuno modificabile o eliminabile anche dopo, e rendimenti ricorrenti per ciò che paga a scadenza fissa
-- Totali di portafoglio: capitale investito, rendimenti attesi ed effettivi, tasso medio, prossima scadenza
+- Totali di portafoglio: capitale investito, rendimenti attesi ed effettivi, tasso medio (degli investimenti attivi e di tutti), prossima scadenza
 
 I costi di gestione hanno un posto loro. Quando colleghi una spesa a un investimento indichi se è capitale nuovo o un costo: i costi restano fuori dal capitale investito, la scheda li mostra accanto al rendimento netto, e il rendimento effettivo è indicato come lordo con il netto al fianco.
 
 ![La scheda di un ETF con costi di gestione e rendimento netto](./docs/screenshots/it/15-costi-gestione.png)
 
 ![Portafoglio investimenti con avanzamento e rendimenti attesi](./docs/media/features/it/investimenti.gif)
+
+### Il portafoglio degli investimenti
+
+Gli investimenti attivi sono carte che sporgono da un portafoglio; quelli liquidati restano in una lista a parte. Un tocco su una carta apre un popup con la scheda completa, con gli stessi dati e gli stessi bottoni di sempre. Il totale investito sta nella tasca del portafoglio. La carta mostra il capitale investito, mai il valore di mercato.
+
+![Il portafoglio degli investimenti](./docs/screenshots/it/31-portafoglio-investimenti.png)
 
 ### Portafoglio crypto
 
@@ -271,6 +313,8 @@ Un investimento crypto è un registro di acquisti, non un importo unico. Ogni lo
 
 Mutui, prestiti auto, prestiti personali e d'onore, finanziamenti del telefono e altro: importo, date, rate, tasso, pagato e residuo, con barre di avanzamento, una vista di dettaglio con lo storico dei pagamenti e il piano di ammortamento, e le spese collegate alle rate che pagano.
 
+Su ogni finanziamento attivo il bottone **Paga rata** apre il form della spesa già compilato con la rata. Per i prestiti ci sono anche le categorie di spesa dedicate al pagamento extra di una rata e al prestito al consumo.
+
 ![Monitoraggio dei finanziamenti](./docs/screenshots/it/16-finanziamenti.png)
 
 ### Conti aperti
@@ -283,7 +327,7 @@ Obiettivi una tantum con scadenza o continuativi, con traguardo, importo accanto
 
 ### Transazioni ricorrenti
 
-Affitto, stipendio, abbonamenti, bollette: giornaliere, settimanali, mensili (primo giorno, ultimo o un giorno preciso) o annuali. Ogni occorrenza chiede conferma prima di entrare nei tuoi movimenti, così nulla viene aggiunto alle tue spalle. Importo, descrizione e metodo restano modificabili, e si può eliminare una singola occorrenza o tutte quelle future.
+Affitto, stipendio, abbonamenti, bollette: giornaliere, settimanali, mensili (primo giorno, ultimo o un giorno preciso) o annuali. Oltre alla frequenza, puoi programmare un pagamento **una tantum**, che scatta una sola volta alla data scelta. Ogni occorrenza chiede conferma prima di entrare nei tuoi movimenti, così nulla viene aggiunto alle tue spalle. Importo, descrizione e metodo restano modificabili, e si può eliminare una singola occorrenza o tutte quelle future.
 
 ### Analisi e confronto anno su anno
 
@@ -299,9 +343,19 @@ Ogni importo della tabella apre le spese che lo compongono, e ciascuna si può m
 
 ![Le spese dietro una cella del confronto](./docs/screenshots/it/11-confronto-anni-dettaglio.png)
 
+### Esplorare i grafici trascinando
+
+Sui grafici a linea con il tempo in orizzontale (andamento delle spese e delle entrate, cumulati, risparmi, posizione crypto) trascini il dito o il mouse lungo il grafico: un cursore si ferma sui punti reali e sotto il grafico compaiono i valori di quel punto. Si parte dal punto più recente. Dove un clic sul punto apriva il dettaglio, ora c'è un bottone sotto il grafico.
+
+![Lo slider su un grafico](./docs/screenshots/it/32-slider-grafico.png)
+
 ### Spese detraibili
 
 Segna le spese come detraibili mentre le registri, vedile per anno fiscale con la ripartizione per categoria, aggiungi detraibili che non hanno una spesa corrispondente, e trova già segnate le detraibili ricorrenti.
+
+Ogni voce detraibile può avere un **tipo fiscale**, scelto da un elenco (spese sanitarie, previdenza e altri). Budgee lo propone quando riconosce una categoria sanitaria o un fondo pensione collegato, e tu lo confermi o lo cambi. Il riepilogo dell'anno raggruppa le voci per tipo e mostra i tetti annuali. È un'indicazione: non è una dichiarazione dei redditi, e Budgee non conosce il tuo reddito, quindi non calcola imposte né detrazioni.
+
+![Il riepilogo per tipo fiscale](./docs/screenshots/it/33-tipi-fiscali.png)
 
 ### Documenti e backup settimanale
 
@@ -362,6 +416,42 @@ Sul telefono le sezioni passano a una barra in basso: Spese, Entrate, Risparmi e
 
 All'apertura Budgee controlla se è stata pubblicata una versione nuova e chiede: aggiorna ora o più tardi. Finché non accetti resti sulla versione che hai aperto, così l'app non cambia sotto le tue mani mentre inserisci una spesa.
 
+### Budgee per gli assistenti AI (MCP)
+
+Un piccolo programma che gira sul tuo computer permette a un assistente AI compatibile con MCP (Claude Code, Claude Desktop e altri) di rispondere a domande sui tuoi dati Budgee. Non c'è un server Budgee in mezzo: il programma entra in Firebase con il tuo account, legge solo i dati di quell'account e applica le stesse regole di sicurezza dell'app. È in sola lettura: non scrive mai, non legge i prezzi di mercato, non converte le valute (gli importi restano per valuta) e riporta gli investimenti al costo di carico, mai al valore di mercato.
+
+Sei strumenti:
+
+- `month_summary`: entrate, spese, saldo, spese per categoria e budget di un mese
+- `list_transactions`: l'elenco di spese ed entrate, filtrabile per date, categoria e tipo
+- `spending_by_category`: le spese per categoria in un periodo
+- `list_recurring`: le spese e le entrate ricorrenti
+- `list_financings`: i finanziamenti, con rate pagate e residuo
+- `list_investments`: gli investimenti, con il costo di carico
+
+Esempi di domande: quanto ho speso a ottobre e in quali categorie? Quali spese ho registrato nella categoria Alimentari a novembre? Quanto mi resta da pagare sul mutuo? Quali ricorrenze ho attive? Quanto ho investito in totale?
+
+Servono Node.js 20 o successivo e Linux o macOS (su Windows dentro WSL). Il conto deve usare il formato a mesi: si converte da solo la prima volta che apri l'app dopo il 22 settembre 2026, altrimenti gli strumenti rispondono `NOT_MIGRATED` e basta aprire l'app una volta.
+
+```bash
+mkdir -p ~/.local/share/budgee-mcp && cd ~/.local/share/budgee-mcp
+curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs
+curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs.sha256
+sha256sum -c budgee-mcp.mjs.sha256      # macOS: shasum -a 256 -c budgee-mcp.mjs.sha256
+node budgee-mcp.mjs init
+```
+
+`init` chiede email e password di Budgee (la password non si vede mentre la scrivi), prova l'accesso, salva il file delle credenziali leggibile solo da te e stampa il comando `claude mcp add` da copiare; mostra anche un esempio di configurazione per Claude Desktop.
+
+Da sapere prima di usarlo:
+
+- il file delle credenziali contiene la password di Budgee in chiaro sul disco, protetta solo dai permessi del file
+- l'accesso che concede potrebbe anche scrivere: il limite di sola lettura sta nel codice del programma e nei suoi test, non nel database
+- un assistente che legge le tue finanze e può anche mandare email o navigare potrebbe farle uscire se una pagina o una mail malevola glielo chiede: usa Budgee solo nelle conversazioni di cui ti fidi e tieni attiva la conferma sugli strumenti che mandano qualcosa all'esterno
+- dopo un accesso fallito (`AUTH_FAILED`) rilancia `init` con i dati giusti e riavvia l'assistente: il programma già avviato non ritenta per 5 minuti
+
+Installazione passo per passo, aggiornamento, codici d'errore e uso nella [guida utente, capitolo "Budgee e gli assistenti AI (MCP)"](./USER_GUIDE_IT.md#23-budgee-e-gli-assistenti-ai-mcp).
+
 ## Come contribuire
 
 Il codice sorgente è privato, quindi i contributi arrivano come feedback. La [guida al feedback](./FEEDBACK_IT.md) spiega come segnalare un bug in modo che si possa agire, chiedere una funzione o chiedere supporto. Contatto rapido: andreabonacci95@protonmail.com
@@ -376,7 +466,7 @@ L'inventario dettagliato delle misure di sicurezza, e come segnalare una vulnera
 
 ## Licenza
 
-Proprietaria. La web app è gratuita per uso personale; il codice sorgente non viene distribuito. Vedi [LICENSE](./LICENSE).
+Proprietaria. La web app è gratuita per uso personale; il codice sorgente non viene distribuito. Vedi [LICENSE](./LICENSE). Il file del server MCP segue la sezione 9 del LICENSE: uso personale e non commerciale di copie non modificate. I componenti di terzi che contiene sono elencati in `THIRD_PARTY_LICENSES.txt`, allegato a ogni release.
 
 ## Supporta il progetto
 

@@ -36,6 +36,7 @@
 20. [I tuoi dati e la tua privacy](#20-i-tuoi-dati-e-la-tua-privacy)
 21. [Lavorare offline](#21-lavorare-offline)
 22. [Quando i conti non tornano](#22-quando-i-conti-non-tornano)
+23. [Budgee e gli assistenti AI (MCP)](#23-budgee-e-gli-assistenti-ai-mcp)
 
 ---
 
@@ -75,7 +76,7 @@ Se un campo blocca il salvataggio, l'errore compare sotto quel campo. Prima ne c
 
 ### Accedere e uscire
 
-Il menu **Profilo** nell'header contiene il pulsante di uscita, insieme a tema, lingua e valuta. Vedi il [capitolo 3](#3-orientarsi-nellapp). Dopo un lungo periodo di inattività Budgee esce da sola, ed è voluto: sono dati finanziari su un dispositivo che potrebbe non essere solo tuo.
+Il menu **Profilo** nell'header contiene il pulsante di uscita, insieme a tema, lingua e valuta. Vedi il [capitolo 3](#3-orientarsi-nellapp). Budgee resta connessa finché non esci tu: su un dispositivo condiviso ricordati di uscire dal menu **Profilo**.
 
 ### Cambiare la password
 
@@ -93,12 +94,13 @@ La demo vive solo nella scheda del browser: lo dice un banner in alto, e i dati 
 
 ## 3. Orientarsi nell'app
 
-Budgee è divisa in nove sezioni. Sul computer sono le schede sotto il titolo. Sul telefono una barra in basso tiene le quattro che usi ogni giorno, **Spese**, **Entrate**, **Risparmi** e **Budget**, e un quinto pulsante, **Altro**, apre un pannello con le altre cinque: Categorie, Investimenti, Finanziamenti, Conti aperti e Documenti.
+Budgee è divisa in dieci sezioni, e si apre sulla **Home**. Sul computer sono le schede sotto il titolo. Sul telefono una barra in basso tiene quelle che usi di più e un pulsante **Altro** apre un pannello con le altre.
 
 ![La sezione spese sul telefono, con la barra in basso](./docs/screenshots/it/26-mobile-spese.png)
 
 | Sezione | Cosa ci trovi |
 |---|---|
+| **Home** | Il mese in sintesi, i confronti, le scadenze e le ultime spese |
 | **Spese** | Tutto quello che spendi, il calendario, i trend, la quota di contante |
 | **Entrate** | Tutto quello che incassi |
 | **Risparmi** | Quello che avanza, la liquidità disponibile e gli obiettivi |
@@ -130,6 +132,44 @@ Due cose restano fuori dal menu. Il pulsante dei **buoni pasto** compare accanto
 ### I pulsanti di una sezione
 
 Ogni sezione si apre con una riga di azioni. In **Spese** e **Entrate** si legge **Aggiungi spesa** o **Aggiungi entrata**, **Scansiona** (la scansione dello scontrino, [capitolo 6](#6-scansionare-uno-scontrino-con-lai)), **Importa** (Excel, [capitolo 19](#19-importare-ed-esportare)), **Cerca**, **Personalizza** e **Ricorrenti** ([capitolo 8](#8-transazioni-ricorrenti)). Investimenti, Finanziamenti, Conti aperti e Budget hanno il pulsante **Aggiungi** e, tranne Budget, **Cerca**. Sul telefono i pulsanti vanno a capo su righe intere.
+
+### La scheda Home
+
+Budgee si apre sulla Home, la scheda che risponde a "come sto andando questo mese?". Dall'alto in basso:
+
+![La scheda Home](./docs/screenshots/it/29-home.png)
+
+1. **Il tuo mese**: quanto ti resta da spendere e, se hai un budget, quanto al massimo al giorno. Senza budget il calcolo parte dalle entrate del mese e la scheda ti propone **Imposta un budget**.
+2. **Le schede di confronto** di entrate, uscite e risparmio, messe a confronto con il mese scorso, con lo stesso mese dell'anno scorso e con l'inizio dell'anno. Tocca **Vedi le voci** su una scheda per aprire le voci che stanno dietro al numero, divise per categoria e per transazione.
+3. **Le scadenze in arrivo**: ricorrenti e rate dei finanziamenti dei prossimi sette giorni. Se ci sono ricorrenti da confermare, un pulsante apre la conferma.
+4. **Le categorie a rischio**: quelle che hanno già superato l'80% del loro limite di budget.
+5. **Le ultime spese**: le cinque più recenti, con **Vedi tutte** per aprire la sezione Spese.
+6. **Il report del periodo**, in fondo alla scheda.
+
+I pulsanti **+ Spesa** e **+ Entrata** aprono il form giusto con il cursore già sull'importo. Lo stesso fanno le scorciatoie dell'app installata: tenendo premuta l'icona di Budgee sul telefono compaiono **+ Spesa** e **+ Entrata**. Come le altre schede, la Home si riordina e si semplifica da **Personalizza**.
+
+### La modalità semplificata
+
+Budgee ha due modalità sugli stessi dati: **Completa**, con tutte le funzioni, e **Semplificata**, per chi vuole solo registrare spese ed entrate e vedere come sta andando.
+
+![La modalità semplificata](./docs/screenshots/it/30-modalita-semplificata.png)
+
+**Scegliere la modalità**
+
+- Al primo accesso, prima del tutorial, Budgee ti chiede **Come vuoi usare Budgee?**. Chi ha già dati in archivio va direttamente in Completa, senza domande.
+- Per cambiare in qualsiasi momento apri il menu **Profilo** e usa la riga **Modalità**. Dalla Home semplificata c'è anche il link **Passa alla versione completa**.
+
+**Cosa cambia in Semplificata**
+
+- Restano quattro schede: Home, Spese, Entrate e Finanziamenti.
+- I form chiedono solo l'essenziale: spariscono paese, collegamenti, deducibile, buoni pasto e sottocategoria.
+- Il metodo di pagamento si sceglie con un tocco su un pulsante, e Budgee propone l'ultimo che hai usato per quel tipo di voce.
+- La Home mostra il mese (quanto hai incassato meno quanto hai speso), le scadenze e le ultime voci.
+- Personalizza non è disponibile, e le scelte che avevi fatto in Completa ti aspettano intatte quando ci torni.
+
+**Cosa non cambia.** I dati sono gli stessi: una voce registrata in una modalità si vede nell'altra, e i campi nascosti che una voce già aveva non vengono toccati se la modifichi.
+
+**Da completare.** Quando torni in Completa, la Home elenca le voci create in modalità Semplificata a cui manca un dettaglio (per esempio il paese). Le completi da lì, una per una, e tocchi **Ho finito** quando hai rivisto il periodo. Se non c'è niente da completare, la sezione non compare.
 
 ### Filtrare per periodo
 
@@ -163,7 +203,7 @@ L'aggiornamento non parte mai da solo. Una versione che subentra mentre stai scr
 | **Sottocategoria** | Facoltativa ma consigliata: è quella che rende leggibili le analisi. |
 | **Data** | Di default è oggi. |
 | **Metodo di pagamento** | Obbligatorio quando compili il form a mano. Vedi il [capitolo 7](#7-metodi-di-pagamento). |
-| **Località** | Facoltativa. Il paese in cui hai fatto la spesa, scelto da un elenco in cui puoi cercare scrivendo. Vedi "Dove hai speso" più sotto. |
+| **Località** | Facoltativa. Il paese in cui hai fatto la spesa, scelto da un elenco in cui puoi cercare scrivendo. In cima all'elenco trovi gli ultimi tre paesi che hai usato. Vedi "Dove hai speso" più sotto. |
 | **Collega a un finanziamento o a un investimento** | I due campi di collegamento stanno dietro questo interruttore, chiuso di default. Aprilo per legare la spesa a una rata di prestito (il residuo scende da solo) o a un investimento. |
 | **Ricorrente** | Trasforma la spesa in ricorrente. Vedi il [capitolo 8](#8-transazioni-ricorrenti). |
 | **Deducibile** | Marca la spesa per il riepilogo di fine anno. Vedi il [capitolo 14](#14-spese-deducibili). |
@@ -288,6 +328,17 @@ Il buono pasto è l'unico metodo che vale sia in entrata sia in uscita: prima lo
 
 Da lì in poi ogni entrata in buoni pasto lo alza e ogni spesa lo abbassa. La cifra si aggiorna sul momento, appena registri il movimento. Il saldo di partenza si corregge quando vuoi dallo stesso pannello.
 
+**Pagare in parte con i buoni pasto.** Una spesa può essere pagata metà coi buoni e metà con un altro metodo, con un solo inserimento.
+
+1. Nel form della spesa scegli **Buono Pasto** come metodo di pagamento.
+2. Scegli **Tutto** se hai pagato tutto coi buoni, oppure **Solo una parte**.
+3. Con **Solo una parte** scrivi la quota pagata coi buoni. Budgee calcola il resto da sé, e lo aggiorna se cambi l'importo o la quota.
+4. Scegli con quale metodo hai pagato il resto, per esempio contanti, e salva.
+
+Esempio: una spesa da 12,50 con 8,00 in buoni e il resto in contanti abbassa il saldo buoni di 8,00 e quello liquido di 4,50. La quota deve essere maggiore di zero e minore del totale, altrimenti il form segnala il campo e non salva. Una spesa divisa non può essere ricorrente, e una spesa pagata con i buoni, in tutto o in parte, non può essere segnata come deducibile. Nell'elenco e nel dettaglio la spesa compare come "Buono pasto 8,00 + Contanti 4,50", e la ricerca la trova filtrando per uno qualsiasi dei due metodi.
+
+**Andamento e autonomia.** Con i buoni attivi Budgee mostra anche un riquadro **Andamento**: ricevuti, spesi e differenza cumulata, con un grafico a periodo scelto (settimanale degli ultimi tre mesi, mensile degli ultimi dodici, mensile dall'inizio anno, annuale su tutto lo storico). Quando c'è abbastanza storico, una frase dice per quanti mesi ti basta il saldo al ritmo attuale.
+
 **Restano fuori dalla liquidità.** Nella card del saldo attuale i buoni pasto stanno su una riga a parte e non entrano nel totale, né nella proiezione di fine mese. Sono soldi veri, ma spendibili solo in certi posti: sommarli direbbe che puoi contarci per l'affitto. Nei totali di periodo, nei budget e nei risparmi contano invece come qualsiasi altro movimento.
 
 **Un saldo negativo non viene nascosto.** Se il conto va sotto zero, il pannello lo mostra con il segno e lo spiega: vuol dire che il saldo di partenza è sbagliato o che manca un accredito. Azzerarlo toglierebbe l'unico segnale utile.
@@ -305,6 +356,18 @@ Affitto, stipendio, abbonamenti, assicurazioni, rate: le cose che tornano.
 1. Mentre aggiungi una spesa o un'entrata, attiva **Ricorrente**.
 2. Scegli la frequenza: giornaliera, settimanale (con il giorno della settimana), mensile (primo giorno, ultimo giorno o un giorno preciso) o annuale.
 3. Salva.
+
+### Programmare un pagamento una tantum
+
+Una ricorrente non serve solo per ciò che torna: serve anche per un pagamento singolo in una data futura, come il bollo dell'auto.
+
+1. Mentre aggiungi una spesa o un'entrata, attiva **Spesa ricorrente o programmata** (**Entrata ricorrente o programmata** per un'entrata).
+2. Nella finestra della frequenza scegli **Una tantum**. Compare il campo **Data del pagamento**.
+3. Scegli una data che sia oggi o successiva, poi salva. Budgee conferma con "Pagamento programmato per il ...".
+
+Fino a quel giorno la voce non tocca il saldo né i totali. Nell'elenco **Ricorrenti** la trovi con l'etichetta **Programmato il** e la data. Dal giorno della scadenza Budgee ti chiede di confermarla con la stessa finestra delle ricorrenti. Confermandola nasce la transazione, con la data programmata e non quella della conferma, e la richiesta non si ripresenta. Se non va più fatta, scegli **Annulla pagamento**: la voce si chiude senza creare niente.
+
+Per cambiare la data di un pagamento programmato si elimina e si ricrea.
 
 ### Chiedono prima di entrare
 
@@ -406,6 +469,18 @@ Capitale investito, rendimenti attesi, rendimenti effettivi, tasso medio, prossi
 
 ![Portafoglio investimenti](./docs/media/features/it/investimenti.gif)
 
+### Il portafoglio a carte
+
+Nella sezione Investimenti gli investimenti attivi sono carte che sporgono da un portafoglio, con in alto quanti sono. Quelli liquidati restano più in basso, in una lista.
+
+![Il portafoglio degli investimenti](./docs/screenshots/it/31-portafoglio-investimenti.png)
+
+1. Tocca una carta: si apre un popup con la scheda completa dell'investimento, con gli stessi dati e gli stessi pulsanti di sempre (aggiungi capitale, svincola, aggiungi rendimento).
+2. Dopo una modifica il popup resta aperto con i dati aggiornati.
+3. Chiudilo per tornare al portafoglio.
+
+La carta mostra il capitale investito, mai il valore di mercato. Il totale investito sta nella tasca del portafoglio, con le righe di dettaglio. Il **tasso medio** è mostrato in due versioni: **Investimenti attivi** e **Complessivo**, cioè con anche quelli liquidati.
+
 ### Costi di gestione
 
 Quando colleghi una spesa a un investimento, un campo **Tipo di collegamento** chiede se è un **Versamento di capitale** o un **Costo di gestione**. Un costo non si somma al capitale investito: abbassa il rendimento netto. La stessa scelta c'è quando modifichi la spesa e nelle spese ricorrenti, e i costi sono etichettati nell'elenco delle spese.
@@ -443,6 +518,16 @@ Da quel momento una spesa collegata a quel finanziamento riduce il residuo da so
 
 ![Finanziamenti con progresso dei pagamenti](./docs/screenshots/it/16-finanziamenti.png)
 
+### Pagare una rata
+
+Su ogni finanziamento attivo c'è il pulsante **Paga rata**.
+
+1. Apri la sezione **Finanziamenti** e trova il finanziamento.
+2. Premi **Paga rata**. Si apre il form della spesa già compilato: importo uguale alla rata, valuta del finanziamento, finanziamento collegato e metodo addebito diretto.
+3. Controlla i campi, cambiali se serve (per esempio l'importo di una rata diversa) e salva.
+
+Il residuo scende della rata da solo. Il pulsante c'è in entrambe le modalità. Per i rimborsi extra o i prestiti al consumo ci sono le categorie **Rimborso Anticipato Prestito** e **Prestito al Consumo**.
+
 ---
 
 ## 13. Conti aperti
@@ -471,6 +556,24 @@ I totali della sezione separano crediti e debiti e mostrano il netto. Tutto si p
 Le spese deducibili ricorrenti vengono marcate da sole. Anche i versamenti di capitale deducibili sugli investimenti vengono contati. Puoi togliere il flag da una spesa senza eliminare la spesa.
 
 Tutto quello che sta qui alimenta il [capitolo 18](#18-documenti-per-il-commercialista).
+
+### Il tipo fiscale
+
+Ogni voce deducibile può avere un **Tipo fiscale** scelto da un elenco di diciotto, per esempio previdenza complementare, spese sanitarie, interessi del mutuo, istruzione o donazioni, con **Altro** in coda.
+
+![I tipi fiscali delle spese deducibili](./docs/screenshots/it/33-tipi-fiscali.png)
+
+**Impostarlo**
+
+1. Registra la spesa e attiva **Spesa Deducibile**. Compare il campo **Tipo fiscale**.
+2. Se Budgee ha un'idea, il tipo è già scelto e porta l'etichetta **proposto**: succede per una spesa collegata a un investimento di tipo fondo pensione e per le categorie sanitarie e veterinarie. È un suggerimento, non un dato: cambialo se non è giusto.
+3. Salva. Da quel momento il tipo è un dato salvato sulla voce, e non cambia più da solo.
+
+Il tipo si sceglie anche nel popup di modifica della spesa, sulle voci extra e su una ricorrente deducibile. Se una voce smette di essere deducibile perde il tipo.
+
+**Leggere il riepilogo.** Nel popup delle spese deducibili dell'anno, la sezione **Per tipo fiscale** somma le voci per tipo, con un filtro per tipo e, per la previdenza complementare, il dettaglio per fondo. Accanto a ogni tipo che ha un limite trovi il **Tetto** dell'anno e quanto ne resta.
+
+Due cose da tenere presenti. I numeri sono indicativi e non sono una dichiarazione fiscale: Budgee non conosce il tuo reddito, quindi non calcola l'imposta. E il residuo della previdenza è sovrastimato se non registri i contributi del datore di lavoro e degli altri fondi: il riepilogo lo dice e offre **Aggiungi contributo non registrato**, che apre il form con il tipo già scelto. Se alcune voci restano fuori perché manca un tasso di cambio, il riepilogo lo segnala.
 
 ---
 
@@ -508,6 +611,23 @@ Nella sezione Spese, la sezione **Distribuzione Geografica** mostra dove hai spe
 Il selettore **Anno** restringe a un anno o a **Tutti gli anni**, e il selettore **Continente** ingrandisce la mappa, con **Mondo intero** come vista più ampia. Si apre sul continente dove hai più spese, contate per numero di spese e non per importo, così un grosso bonifico all'estero non sposta la vista di partenza. Questa sezione segue i propri selettori e non il filtro di periodo della scheda.
 
 L'ingranaggio nell'angolo, **Gestisci le spese senza nazione**, porta un badge con il numero di spese senza paese in tutto il tuo storico. La finestra le elenca: scegli un paese, spunta le spese che hai fatto lì e salva una volta sola.
+
+### Esplorare un grafico trascinando
+
+I grafici a linea con il tempo sull'asse orizzontale si esplorano con un dito o con il mouse: il trend di spese ed entrate, le spese e le entrate cumulate, i risparmi, i grafici del mese, entrate e uscite del report e il valore della posizione crypto.
+
+![Il cursore su un grafico](./docs/screenshots/it/32-slider-grafico.png)
+
+1. Trascina il dito (o il mouse) sul grafico. Il cursore scatta da un punto reale all'altro.
+2. La parte già percorsa prende il colore della serie.
+3. Sotto il grafico compaiono i valori del punto scelto: il periodo e le cifre.
+4. All'apertura il cursore parte dal punto più recente.
+
+Dove un punto ha un dettaglio, un pulsante sotto il grafico lo apre: prende il posto del vecchio tocco sul punto. Il cursore si può spostare anche da tastiera, e uno screen reader legge i valori del punto.
+
+### Spese ed entrate cumulate
+
+Nelle sezioni Spese ed Entrate un grafico mostra quanto hai speso o incassato fino a un certo giorno, sommando. Il menu **Periodo** sceglie l'intervallo: **Quest'anno**, **Anno scorso**, **Anno per anno** oppure **Complessivo**. Anche questo grafico si esplora trascinando.
 
 ### Il budget del mese sul grafico del trend
 
@@ -664,6 +784,154 @@ Se usi Budgee su più dispositivi, le modifiche fatte su uno compaiono sugli alt
 **Il backup non è partito.** Parte quando apri l'app, non a orario. Apri Budgee con Drive collegato e recupera.
 
 **Una ricorrente non è comparsa.** Aspetta la tua conferma. Guarda in **Ricorrenti**.
+
+---
+
+## 23. Budgee e gli assistenti AI (MCP)
+
+### Cos'è
+
+Budgee MCP è un piccolo programma che gira sul tuo computer e permette a un assistente AI compatibile con MCP (Claude Code, Claude Desktop e altri) di rispondere a domande sui tuoi dati Budgee. MCP è il protocollo con cui un assistente chiama strumenti esterni.
+
+Non c'è un'API web né un server Budgee in mezzo. Il programma entra in Firebase con il tuo account, legge solo i dati di quell'account e passa dalle stesse regole di sicurezza dell'app. Lo scarichi, lo configuri una volta e lo registri nel tuo assistente.
+
+È un'opzione per chi vuole fare domande sui propri conti a un assistente AI. Chi non la usa non perde niente dell'app.
+
+### Cosa fa e cosa non fa
+
+- **Solo lettura.** Non scrive mai niente: non aggiunge, non modifica, non cancella.
+- **Nessun prezzo di mercato.** Un investimento è riportato al costo di carico, mai al valore di mercato.
+- **Nessuna conversione di valuta.** Ogni importo è dato per valuta, per esempio 120,50 in EUR e 30 in USD, mai sommati.
+- **Solo conti nel formato a mesi.** Il tuo conto migra da solo la prima volta che apri l'app dopo il 22 settembre 2026. Se i tool rispondono `NOT_MIGRATED`, apri Budgee una volta e riprova.
+
+Sei strumenti, che l'assistente sceglie da solo secondo la domanda:
+
+| Strumento | Cosa restituisce |
+|---|---|
+| `month_summary` | Entrate, spese e saldo di un mese, le spese per categoria e i budget con limite e speso |
+| `list_transactions` | L'elenco delle spese e delle entrate, filtrabile per date, categoria e tipo |
+| `spending_by_category` | Le spese per categoria in un intervallo, dalla più alta |
+| `list_recurring` | Le ricorrenti, di spesa e di entrata, con frequenza e stato |
+| `list_financings` | I finanziamenti: rata, rate pagate e totali, residuo |
+| `list_investments` | Gli investimenti al costo di carico, con i rendimenti attesi dichiarati |
+
+### Cosa serve
+
+- **Node.js 20 o successivo** (provato su 20, 22 e 24).
+- **Linux o macOS.** Su Windows il programma rifiuta l'avvio: usalo dentro WSL.
+- Un account Budgee già aperto almeno una volta dopo il 22 settembre 2026.
+- Un assistente compatibile con MCP, per esempio Claude Code o Claude Desktop.
+
+### Installarlo e verificarlo
+
+Scarica il file dall'ultima release e controlla che sia quello pubblicato:
+
+```bash
+mkdir -p ~/.local/share/budgee-mcp && cd ~/.local/share/budgee-mcp
+curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs
+curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs.sha256
+sha256sum -c budgee-mcp.mjs.sha256      # macOS: shasum -a 256 -c budgee-mcp.mjs.sha256
+```
+
+Il controllo deve rispondere `OK`. Se non risponde `OK`, cancella il file e scaricalo di nuovo: non usarlo. Per vedere la versione: `node budgee-mcp.mjs --version`. Il comando `--help` elenca i comandi.
+
+### Configurare le credenziali con `init`
+
+```bash
+node budgee-mcp.mjs init
+```
+
+Il comando ti chiede email e password di Budgee. La password non si vede mentre la scrivi. Poi:
+
+1. Prova l'accesso. Se email o password sono sbagliate non scrive niente.
+2. Scrive il file delle credenziali in `~/.config/budgee-mcp/credentials.json`, leggibile solo da te. Se il file esiste già, lo sostituisce solo se rispondi `s`.
+3. Stampa il comando esatto per registrarlo in Claude Code, con i percorsi veri del tuo computer, e i tre valori (comando, argomento, variabile) per configurare un altro assistente.
+
+Ctrl-C annulla.
+
+### Collegarlo a Claude Code
+
+Copia il comando che `init` ha stampato. Ha questa forma, con i percorsi del tuo computer al posto dei segnaposto:
+
+```bash
+claude mcp add budgee \
+  --env BUDGEE_CREDENTIALS_PATH=/percorso/assoluto/credentials.json \
+  -- node /percorso/assoluto/budgee-mcp.mjs
+```
+
+Il programma va registrato senza altri argomenti: un argomento sconosciuto lo fa uscire con un errore.
+
+### Collegarlo a Claude Desktop
+
+Aggiungi una voce `budgee` ai server MCP di Claude Desktop, con i percorsi assoluti del tuo computer al posto dei segnaposto:
+
+```json
+{
+  "mcpServers": {
+    "budgee": {
+      "command": "node",
+      "args": ["/percorso/assoluto/budgee-mcp.mjs"],
+      "env": {
+        "BUDGEE_CREDENTIALS_PATH": "/percorso/assoluto/credentials.json"
+      }
+    }
+  }
+}
+```
+
+### Domande da provare
+
+- "Com'è andato il mese di novembre? Entrate, spese e saldo." (`month_summary`)
+- "Quanto ho speso per categoria dall'inizio dell'anno?" (`spending_by_category`)
+- "Mostrami le spese di alimentari del mese scorso." (`list_transactions`)
+- "Quali ricorrenti ho attive?" (`list_recurring`)
+- "Quante rate mi restano sul mutuo?" (`list_financings`)
+- "Quanto ho investito, al costo di carico?" (`list_investments`)
+
+Senza un intervallo di date il programma legge tutti i mesi del conto, e ogni mese è una lettura sul database: su un conto con molti mesi conviene indicare un periodo.
+
+### Aggiornarlo
+
+Scarica la nuova release sopra il vecchio file con gli stessi comandi `curl` e rifai il controllo dell'impronta. Il file delle credenziali e la registrazione nell'assistente restano come sono.
+
+### Se cambi la password di Budgee
+
+Il file delle credenziali contiene la vecchia password. Rilancia `node budgee-mcp.mjs init` e rispondi `s` quando chiede di sostituire il file.
+
+### Quando qualcosa non funziona
+
+Gli errori hanno un codice. I messaggi del programma sono in italiano.
+
+| Codice | Cosa vuol dire | Cosa fare |
+|---|---|---|
+| `AUTH_FAILED` | Email o password sbagliate | Rilancia `init` con i dati giusti, poi riavvia l'assistente: dopo un rifiuto il programma già avviato non ritenta l'accesso per 5 minuti |
+| `UNAVAILABLE` | Rete o Firebase non raggiungibili | Controlla la connessione e riprova |
+| `NOT_MIGRATED` | Il conto è ancora nel formato vecchio | Apri l'app Budgee una volta, poi riprova |
+| `SCHEMA_UNSUPPORTED` | Il conto è più recente di quanto il programma conosca | Scarica l'ultima release |
+| `PERMISSION_DENIED` | Le regole di sicurezza negano la lettura | Riprova con `init`; se persiste, segnalalo con la [guida feedback](./FEEDBACK_IT.md) |
+| `VALIDATION_ERROR` | Un dato della richiesta non è valido, per esempio una data scritta male | Riformula la domanda con le date nel formato anno-mese-giorno |
+| `CREDENTIALS_MISSING` | Il percorso del file credenziali non è impostato | Rifai la registrazione con `--env BUDGEE_CREDENTIALS_PATH=...` |
+| `CREDENTIALS_NOT_FOUND` | Il file non esiste | Rilancia `init` |
+| `CREDENTIALS_INSECURE` | Il file o la sua cartella hanno permessi troppo larghi, un altro proprietario, o il file è un link simbolico | Il messaggio dice quale: di norma `chmod 600` sul file e `chmod 700` sulla cartella |
+| `CREDENTIALS_INVALID` | Il file non è un JSON valido o manca un campo | Rilancia `init` |
+| `INTERNAL` | Errore non previsto | Riprova; se persiste, segnalalo |
+
+Un errore di un tool non chiude il programma: la domanda dopo riceve risposta. Gli errori `CREDENTIALS_*` sono diversi: il file si legge all'avvio, quindi il programma scrive il codice e si ferma. Per ogni domanda il programma scrive su stderr una riga di log, senza importi, descrizioni o email, per esempio `tool=month_summary outcome=ok`.
+
+### Da sapere prima di usarlo
+
+Sono i punti che contano di più, e vanno letti.
+
+- **La password è sul disco, in chiaro.** Il file delle credenziali contiene la password di Budgee. La protegge solo il fatto che sia leggibile solo da te.
+- **Il limite di sola lettura sta nel programma, non nel database.** L'accesso che il programma ottiene potrebbe anche scrivere. Che non lo faccia lo garantisce il suo codice, che non usa nessuna funzione di scrittura, e i test che lo verificano. Le regole del database non lo impediscono.
+- **Un assistente che legge le tue finanze può farle uscire.** Se lo stesso assistente può anche mandare email o navigare sul web, una pagina o una mail malevola potrebbe chiedergli di inviare quello che ha letto. Usa Budgee solo nelle conversazioni di cui ti fidi e tieni attiva la conferma sugli strumenti che mandano qualcosa all'esterno.
+- **I dati vanno all'assistente.** Quello che il programma legge viene mostrato al modello dell'assistente che usi, con le sue condizioni.
+
+Il percorso dei dati e le protezioni del programma sono descritti nel [SECURITY](./SECURITY_IT.md).
+
+### Licenza
+
+Budgee MCP si può usare per uso personale e non commerciale, in copie non modificate: vale la sezione 9 del file [LICENSE](./LICENSE). I componenti di terzi sono elencati in `THIRD_PARTY_LICENSES.txt`, allegato a ogni release.
 
 ---
 

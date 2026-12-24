@@ -21,6 +21,7 @@ Questo documento descrive le misure di sicurezza in vigore in Budgee. L'app gest
 - [Sicurezza applicativa](#sicurezza-applicativa)
 - [Sicurezza offline](#sicurezza-offline)
 - [Sicurezza delle dipendenze](#sicurezza-delle-dipendenze)
+- [Budgee MCP](#budgee-mcp)
 - [Privacy](#privacy)
 - [Limitazioni note e roadmap](#limitazioni-note-e-roadmap)
 
@@ -243,6 +244,33 @@ Una versione nuova non prende più il controllo mentre la pagina aperta sta anco
 
 ---
 
+## Budgee MCP
+
+Budgee MCP è un programma separato dall'app, che gira sul computer di chi lo installa e permette a un assistente AI di leggere i dati Budgee di quella persona. Qui si descrive cosa fa dal punto di vista della sicurezza e cosa resta a carico di chi lo usa. L'uso è descritto nel [README](./README_IT.md); la licenza è la sezione 9 di [LICENSE](./LICENSE).
+
+### Flusso dei dati
+
+- Il programma parla solo con Firebase Authentication e Firestore del progetto di Budgee, con l'account della persona. Non c'è un'API web né un server Budgee in mezzo, e legge solo i dati di quell'account, con le stesse regole di sicurezza dell'app.
+- L'unica altra richiesta è una GET HTTPS della configurazione pubblica del sito (`https://financial-management-by-bonn.web.app/__/firebase/init.json`), fatta una volta sola durante `init`. Il progetto di destinazione è fissato nel codice: una configurazione manomessa non può mandare la password a un altro progetto. La risposta è letta fino a 16 KiB.
+- Il programma non scrive su Firestore: il codice non usa nessuna chiamata di scrittura, un test lo verifica e la costruzione del file pubblicato fallisce se ne trova una. Non legge prezzi di mercato, non converte valute e riporta gli investimenti al costo di carico.
+- Il file pubblicato in ogni release ha la sua impronta sha256, da verificare dopo il download.
+
+### File delle credenziali
+
+- Contiene email e password di Budgee e i dati del progetto. È scritto con permessi `600` in una cartella `700`, in modo atomico, e mai attraverso un link simbolico.
+- La password non viene mai stampata. Il server rifiuta di avviarsi se il file ha permessi larghi, è un link simbolico, appartiene a un altro utente o sta in una cartella scrivibile da altri, senza leggerne il contenuto.
+- `init` prova l'accesso prima di scrivere: con credenziali sbagliate non salva niente.
+- Dopo un accesso rifiutato (`AUTH_FAILED`) il programma non riprova per 5 minuti.
+
+### Cosa resta a carico di chi lo usa
+
+- La password di Budgee sta in chiaro sul disco, protetta solo dai permessi del file. Chi può leggere il file può accedere al conto.
+- L'accesso che il file concede potrebbe anche scrivere: le regole del database conoscono solo il proprietario del conto. Il limite di sola lettura sta nel codice del programma e nei suoi test, non nel database.
+- Un assistente che legge le tue finanze e può anche mandare email o navigare potrebbe farle uscire se una pagina o una mail malevola glielo chiede. Collega Budgee solo a conversazioni di cui ti fidi e tieni attiva la conferma sui tool dell'assistente che mandano qualcosa all'esterno.
+- Se cambi la password di Budgee, rilancia `init`.
+
+---
+
 ## Privacy
 
 - Nessuna analisi, nessun tracciamento: niente Google Analytics, niente Facebook Pixel, niente altri tracker.
@@ -270,6 +298,8 @@ La trasparenza è parte della sicurezza. Cosa Budgee oggi non fa e cosa è in pr
 | `'unsafe-inline'` sugli stili | Residuo | Gli script non ne hanno più bisogno. Resta sugli stili, per gli attributi `style` scritti nel markup: toglierlo richiede di spostarli tutti in classi |
 | Due CDN nell'allowlist degli script | Da restringere | `cdn.jsdelivr.net` e `cdnjs.cloudflare.com` sono rimasti nella policy da quando Chart.js arrivava da lì. Oggi nessuno script viene caricato da quelle origini, quindi la policy è più larga di quanto serva |
 | Rate limiting sulle letture del database | Non implementato | Firebase non offre rate limiting client-side sulle letture; il monitoraggio è server-side |
+| Password in chiaro nel file di Budgee MCP | Limite del programma | Il file delle credenziali la contiene, protetta solo dai permessi del file. Se cambi la password di Budgee, rilancia `init` |
+| Sola lettura di Budgee MCP | Garantita dal codice, non dal database | La credenziale usata potrebbe anche scrivere: le regole del database conoscono solo il proprietario del conto |
 
 ---
 
@@ -289,6 +319,6 @@ Le segnalazioni vengono lette e gestite il prima possibile. Per favore non divul
 
 **© 2025-2026 Andrea Bonacci**
 
-*Ultimo aggiornamento: settembre 2026*
+*Ultimo aggiornamento: dicembre 2026*
 
 </div>

@@ -21,6 +21,7 @@ This document describes the security measures in place in Budgee. Budgee handles
 - [Application security](#application-security)
 - [Offline security](#offline-security)
 - [Dependency security](#dependency-security)
+- [Budgee MCP](#budgee-mcp)
 - [Privacy](#privacy)
 - [Known limitations and roadmap](#known-limitations-and-roadmap)
 
@@ -243,6 +244,33 @@ A new version no longer takes control while the open page is still running the o
 
 ---
 
+## Budgee MCP
+
+Budgee MCP is a program separate from the app. It runs on the computer of whoever installs it and lets an AI assistant read that person's Budgee data. This section describes what it does from a security standpoint and what stays with the user. Usage is described in the [README](./README.md); the license is section 9 of [LICENSE](./LICENSE).
+
+### Data flow
+
+- The program talks only to the Budgee project's Firebase Authentication and Firestore, with the person's own account. There is no web API and no Budgee server in between, and it reads only that account's data, under the same security rules as the app.
+- The only other request is an HTTPS GET of the site's public configuration (`https://financial-management-by-bonn.web.app/__/firebase/init.json`), made once during `init`. The target project is fixed in the code: a tampered configuration cannot send the password to another project. The response is read up to 16 KiB.
+- The program does not write to Firestore: the code uses no write call, a test checks it, and building the published file fails if it finds one. It does not read market prices, does not convert currencies and reports investments at cost basis.
+- The file published with each release has its sha256 fingerprint, to be verified after download.
+
+### Credentials file
+
+- It holds the Budgee email and password and the project data. It is written with `600` permissions in a `700` directory, atomically, and never through a symbolic link.
+- The password is never printed. The server refuses to start if the file has loose permissions, is a symbolic link, belongs to another user or sits in a directory writable by others, without reading its contents.
+- `init` tests the login before writing: with wrong credentials it saves nothing.
+- After a rejected login (`AUTH_FAILED`) the program does not retry for 5 minutes.
+
+### What stays with the user
+
+- The Budgee password is stored in plain text on disk, protected only by the file's permissions. Whoever can read the file can access the account.
+- The access the file grants could also write: the database rules only know the account owner. The read-only limit lives in the program's code and tests, not in the database.
+- An assistant that reads your finances and can also send email or browse could leak them if a malicious page or email asks it to. Connect Budgee only to conversations you trust and keep confirmation on for the assistant's tools that send something outside.
+- If you change your Budgee password, run `init` again.
+
+---
+
 ## Privacy
 
 - No analytics, no tracking: no Google Analytics, no Facebook Pixel, no other tracker.
@@ -270,6 +298,8 @@ Transparency is part of security. Here is what Budgee currently does not do, and
 | `'unsafe-inline'` on styles | Left over | Scripts no longer need it. It remains on styles, for the `style` attributes written into the markup: removing it means moving all of them into classes |
 | Two CDNs in the script allowlist | To be narrowed | `cdn.jsdelivr.net` and `cdnjs.cloudflare.com` stayed in the policy from when Chart.js came from there. No script loads from those origins today, so the policy is wider than it needs to be |
 | Read rate limiting on the database | Not implemented | Firebase does not offer client-side read rate limiting; monitoring is server-side |
+| Plain-text password in the Budgee MCP file | Program limit | The credentials file holds it, protected only by the file's permissions. If you change your Budgee password, run `init` again |
+| Budgee MCP read-only | Enforced by the code, not by the database | The credential used could also write: the database rules only know the account owner |
 
 ---
 
@@ -289,6 +319,6 @@ Reports are read and answered as quickly as possible. Please do not disclose the
 
 **© 2025-2026 Andrea Bonacci**
 
-*Last updated: September 2026*
+*Last updated: December 2026*
 
 </div>

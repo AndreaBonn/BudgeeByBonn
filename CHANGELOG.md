@@ -2,7 +2,7 @@
 
 This document summarises the significant progress of the project from its inception (January 2026) to today, grouped by **value eras** rather than by individual session. Purely cosmetic commits (formatting, variable renames, UI alignment without behaviour change), internal-only cleanups with no measurable impact (removing `console.log`, fixing unused CSS selectors) and empty sessions have been deliberately excluded.
 
-Time span: **January 2026 → October 2026**, 146 working sessions.
+Time span: **January 2026 → December 2026**.
 
 ---
 
@@ -501,6 +501,50 @@ Seventeen oversized classes were split into modules with the suite green at ever
 
 ---
 
+## Era 12 - A new front door, and an assistant that reads (October → December 2026)
+
+**Added value**: the app opens on an overview of the month instead of a list, it can be used in a reduced version, and investments, charts and deductible expenses take less effort to read. At the end of the period, a small separate program lets an AI assistant answer questions about your own data, read-only.
+
+### A Home where the app opens (October → November 2026)
+
+- **Month overview**: income, expenses and balance for the month, upcoming due dates, categories close to their budget limit and the latest expenses.
+- **Comparison cards**: the same month last year and the year to date, each with the compared periods written out. A tap opens the items behind the number, by category and by single transaction.
+- **Quick Expense and Income buttons** under "Customize", and the PWA shortcuts (`?action=add-expense`, `?action=add-income`) open the right form directly, with the cursor on the amount.
+- **The period report** stays as the last Home section.
+
+### Simple mode (December 2026)
+
+Two modes on the same data. At first start, before the tutorial, the app asks which to use; afterwards it is switched from the profile menu.
+
+- **Simple mode shows less, it does not save less**: Home, Expenses, Income and Financings, forms without the optional fields, payment methods as tap buttons. A record has the same keys in both modes, so switching loses nothing.
+- **"To complete"**: back in full mode, Home lists the items created in simple mode that are missing details (for example the country) and completes them through the usual edit.
+
+### Investments, charts and deductible expenses
+
+- **The card wallet** (December): active investments are cards sticking out of a wallet, and a tap opens the full card in a popup. The total invested sits in the wallet's pocket. The average rate is shown for active investments and for all of them (November).
+- **Sliders on line charts** (December): drag along the chart, one point at a time, and the values of that point appear below. It covers the expense and income trends, savings, the charts of the month, the report's income and outflow and the value of a crypto position. Clicking a point became a button below the chart.
+- **Cumulative charts** (December): expenses and income accumulated over time, with a menu to pick the period.
+- **Tax type of deductible items** (November): each item can have a type chosen from a list of eighteen, proposed automatically when the link is clear (for example a pension fund). A summary by type shows the yearly caps. It is an indication, not a tax return, and Budgee does not know your income: the page says so. If an item is left out because an exchange rate is missing, the app says so.
+
+### Smaller things you notice
+
+- **Scheduled one-time payments** (October): recurrences now also have a "one time only" option, with a date, for a payment you already know is coming.
+- **Expenses partly paid with meal vouchers** (November): an expense is split between vouchers and another method. A deductible expense cannot be paid with vouchers. The balance panel also shows the monthly trend and the remaining autonomy of the vouchers (October).
+- **"Pay installment"** (December) on active financings: opens the expense form already filled in.
+- **The last three countries used** (October) sit at the top of the expense form.
+- **You stay signed in until you log out** (December): the automatic logout for inactivity was removed.
+- **Two new categories** (December) for loans: extra loan payment and consumer loan.
+
+### Budgee MCP: an assistant that reads your accounts (December 2026)
+
+A separate program, running on the computer of whoever installs it, lets an MCP-compatible AI assistant (Claude Code, Claude Desktop, others) answer questions about that person's Budgee data. Six tools, all read-only: month summary, transaction list, spending by category, recurring items, financings, investments. There is no Budgee server in between: it reads Firebase with the person's own account, under the same security rules as the app.
+
+- **One command to set it up**: `init` asks for email and password, tests the login, saves the credentials file readable only by the user and prints the command to connect it to the assistant. The program is downloaded from a release, with its sha256 fingerprint to verify.
+- **What it does not do**: it does not write, does not read market prices, does not convert currencies and reports investments at cost basis, never at market value.
+- **Limits stated in writing**: the password sits in plain text in the credentials file, and the read-only limit lives in the code, not in the database. The full warnings are in [SECURITY.md](./SECURITY.md#budgee-mcp), the license is section 9 of [LICENSE](./LICENSE).
+
+---
+
 ## Aggregate metrics across the project's history
 
 | Metric                                           | Value                                            |
@@ -510,6 +554,7 @@ Seventeen oversized classes were split into modules with the suite green at ever
 | Security vulnerabilities closed                  | Multiple XSS + 3 CSV injections + 5 recent HIGH  |
 | Silent failures made visible                     | 15+                                              |
 | Total tests on 10 October 2026                   | **13,672** across 672 suites, all passing        |
+| Total tests on 24 December 2026                  | **18,874** across 1,190 suites, all passing      |
 | Global Lines coverage                            | 0% → **98.51%** (measured on 10 October 2026)    |
 | Initial bundle                                   | 1.73 MB → 900 KB (-48%)                          |
 | Image assets                                     | 6.2 MB → 340 KB (-95%)                           |
@@ -523,15 +568,15 @@ Seventeen oversized classes were split into modules with the suite green at ever
 
 ## What this means for Budgee users today
 
-In ten months Budgee evolved from a working but fragile app into a product that is:
+In one year Budgee evolved from a working but fragile app into a product that is:
 
 1. **Fast**: initial bundle halved, images down 95%, minified build, full offline.
-2. **Secure**: every known XSS vector closed, CSV injection blocked, password complexity rules, UUIDs as IDs, restrictive Firestore rules, auto-logout on inactivity.
+2. **Secure**: every known XSS vector closed, CSV injection blocked, password complexity rules, UUIDs as IDs, restrictive Firestore rules.
 3. **Reliable**: errors that used to vanish silently are now visible. A button that does not work tells you why.
-4. **Verifiable**: 13,672 tests across 672 suites. Critical functions (login, budgets, investments, exports) are covered above 90%. A future change that breaks something is caught before deploy.
+4. **Verifiable**: 18,874 tests across 1,190 suites, all passing on 24 December 2026. A future change that breaks something is caught before deploy.
 5. **Transparent**: the code is linked from the app's header. Anyone can verify what Budgee does with their data.
 6. **Yours**: the whole account downloads as a single archive, the deletion leaves nothing behind, and the one feature that sends data to a third party asks first and can be switched off.
 7. **Not about to hit a wall**: transactions are read from and written to monthly documents, and the step that stops the single record from growing is built, tested and waiting to be switched on.
 8. **Working to written rules**: the terms of use and the privacy notice can be read before registering, the acceptance stays tied to the version of the text, and a new release does not take over until you say so.
 
-The next development cycle builds on a foundation far better protected by tests and security audits than it was ten months ago, has the step that removes the storage ceiling built and tested, and can take a new language without touching the code.
+The next development cycle builds on a foundation far better protected by tests and security audits than it was a year ago, has the step that removes the storage ceiling built and tested, and can take a new language without touching the code.

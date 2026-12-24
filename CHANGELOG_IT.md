@@ -2,7 +2,7 @@
 
 Questo documento riassume gli avanzamenti significativi del progetto dall'inizio (gennaio 2026) a oggi, raggruppati per **ere di valore** invece che per singola sessione. Sono stati esclusi i commit puramente cosmetici (formattazione, rename di variabili, allineamenti UI senza cambio di comportamento), i commit di pura pulizia interna senza impatto (rimozione `console.log`, fix di selettori CSS inutilizzati) e le sessioni vuote.
 
-Arco temporale coperto: **gennaio 2026 → ottobre 2026**, 146 sessioni di lavoro.
+Arco temporale coperto: **gennaio 2026 → dicembre 2026**.
 
 ---
 
@@ -503,6 +503,50 @@ Diciassette classi sovradimensionate sono state scomposte in moduli, con la suit
 
 ---
 
+## Era 12 - Una porta d'ingresso nuova, e un assistente che legge (ottobre → dicembre 2026)
+
+**Valore aggiunto**: l'app si apre su una panoramica del mese invece che su un elenco, si può usare in una versione ridotta, e gli investimenti, i grafici e le spese deducibili si leggono con meno sforzo. In fondo al periodo, un piccolo programma separato permette a un assistente AI di rispondere a domande sui propri dati, in sola lettura.
+
+### Una Home dove l'app si apre (ottobre → novembre 2026)
+
+- **Panoramica del mese**: entrate, spese e saldo del mese, le scadenze in arrivo, le categorie vicine al limite del budget e le ultime spese.
+- **Schede di confronto**: lo stesso mese dell'anno scorso e il periodo da inizio anno a oggi, ciascuna con i periodi confrontati scritti in chiaro. Un tocco apre le voci che compongono il numero, per categoria e per singola transazione.
+- **Bottoni rapidi Spesa ed Entrata** sotto "Personalizza", e le scorciatoie della PWA (`?action=add-expense`, `?action=add-income`) aprono direttamente il form giusto, con il cursore sull'importo.
+- **Il report del periodo** resta l'ultima sezione della Home.
+
+### Modalità semplificata (dicembre 2026)
+
+Due modalità sugli stessi dati. Al primo avvio, prima del tutorial, l'app chiede quale usare; poi si cambia dal menu profilo.
+
+- **La semplificata mostra meno, non salva meno**: Home, Spese, Entrate e Finanziamenti, form senza i campi facoltativi, metodi di pagamento come bottoni da toccare. Un record ha le stesse chiavi nelle due modalità, quindi passare dall'una all'altra non perde niente.
+- **"Da completare"**: tornando alla modalità completa, la Home elenca le voci create in semplificata a cui mancano dettagli (per esempio il paese) e le completa con la modifica di sempre.
+
+### Investimenti, grafici e spese deducibili
+
+- **Il portafoglio a carte** (dicembre): gli investimenti attivi sono carte che sporgono da un portafoglio, e un tocco apre la scheda completa in un popup. Il totale investito sta nella tasca del portafoglio. Il tasso medio si legge sia sugli investimenti attivi sia su tutti (novembre).
+- **Slider sui grafici a linea** (dicembre): si trascina lungo il grafico, un punto alla volta, e sotto compaiono i valori di quel punto. Vale per trend di spese ed entrate, risparmi, grafici del mese, entrate e uscite del report e valore di una posizione crypto. Il clic su un punto è diventato un bottone sotto il grafico.
+- **Grafici cumulati** (dicembre): spese ed entrate cumulate nel tempo, con un menu per scegliere il periodo.
+- **Tipo fiscale delle voci deducibili** (novembre): ogni voce può avere un tipo scelto da un elenco di diciotto, proposto in automatico quando il collegamento è chiaro (per esempio un fondo pensione). Un riepilogo per tipo mostra i tetti annuali. È un'indicazione, non una dichiarazione dei redditi, e Budgee non conosce il reddito: lo dice nella pagina. Se una voce viene lasciata fuori perché manca un tasso di cambio, l'app lo segnala.
+
+### Cose più piccole che si notano
+
+- **Pagamenti una tantum programmati** (ottobre): la ricorrenza ha ora anche l'opzione "una volta sola", con data, per un pagamento che si sa già che arriverà.
+- **Spese pagate in parte con buoni pasto** (novembre): una spesa si divide fra buoni e altro metodo. Una spesa deducibile non si può pagare con i buoni. Nel pannello del saldo compaiono anche l'andamento mensile e l'autonomia residua dei buoni (ottobre).
+- **"Paga rata"** (dicembre) sui finanziamenti attivi: apre il form della spesa già compilato.
+- **Gli ultimi tre paesi usati** (ottobre) stanno in cima al form della spesa.
+- **Si resta connessi fino al logout** (dicembre): il logout automatico per inattività è stato tolto.
+- **Due categorie nuove** (dicembre) per i prestiti: rata extra di un finanziamento e prestito al consumo.
+
+### Budgee MCP: un assistente che legge i tuoi conti (dicembre 2026)
+
+Un programma a parte, che gira sul computer di chi lo installa, permette a un assistente AI compatibile MCP (Claude Code, Claude Desktop, altri) di rispondere a domande sui dati Budgee di quella persona. Sei tool, tutti in sola lettura: riepilogo del mese, elenco delle transazioni, spese per categoria, ricorrenze, finanziamenti, investimenti. Non c'è un server Budgee in mezzo: legge Firebase con l'account della persona, con le stesse regole di sicurezza dell'app.
+
+- **Un comando per configurarlo**: `init` chiede email e password, prova l'accesso, salva il file delle credenziali leggibile solo dall'utente e stampa il comando per collegarlo all'assistente. Il programma si scarica da una release, con la sua impronta sha256 da verificare.
+- **Cosa non fa**: non scrive, non legge prezzi di mercato, non converte valute e riporta gli investimenti al costo di carico, mai al valore di mercato.
+- **Limiti detti per iscritto**: la password sta in chiaro nel file delle credenziali, e il limite di sola lettura sta nel codice, non nel database. Le avvertenze complete sono in [SECURITY_IT.md](./SECURITY_IT.md#budgee-mcp), la licenza è la sezione 9 di [LICENSE](./LICENSE).
+
+---
+
 ## Metriche aggregate sull'intera storia del progetto
 
 | Metrica                                          | Valore                                          |
@@ -512,6 +556,7 @@ Diciassette classi sovradimensionate sono state scomposte in moduli, con la suit
 | Vulnerabilità di sicurezza chiuse                | XSS multipli + 3 CSV injection + 5 HIGH recenti |
 | Silent failures resi visibili                    | 15+                                             |
 | Test totali al 10 ottobre 2026                   | **13.672** su 672 suite, tutti verdi            |
+| Test totali al 24 dicembre 2026                  | **18.874** su 1.190 suite, tutti verdi          |
 | Coverage globale Lines                           | 0% → **98.51%** (misurata il 10 ottobre 2026)   |
 | Bundle iniziale                                  | 1.73 MB → 900 KB (-48%)                         |
 | Asset immagini                                   | 6.2 MB → 340 KB (-95%)                          |
@@ -525,15 +570,15 @@ Diciassette classi sovradimensionate sono state scomposte in moduli, con la suit
 
 ## Cosa significa per chi usa Budgee oggi
 
-In dieci mesi Budgee è passata da un'app funzionante ma fragile a un prodotto:
+In un anno Budgee è passata da un'app funzionante ma fragile a un prodotto:
 
 1. **Veloce**: bundle iniziale dimezzato, immagini ridotte del 95%, build minificato, offline completo.
-2. **Sicuro**: tutti i vettori XSS noti chiusi, CSV injection bloccata, password con regole di complessità, UUID per gli ID, regole Firestore restrittive, auto-logout per inattività.
+2. **Sicuro**: tutti i vettori XSS noti chiusi, CSV injection bloccata, password con regole di complessità, UUID per gli ID, regole Firestore restrittive.
 3. **Affidabile**: gli errori che prima sparivano silenziosamente ora sono visibili. Un pulsante che non funziona spiega il perché.
-4. **Verificabile**: 13.672 test su 672 suite. Le funzioni critiche (login, budget, investimenti, esportazioni) sono coperte oltre il 90%. Una modifica futura che rompe qualcosa viene intercettata prima del deploy.
+4. **Verificabile**: 18.874 test su 1.190 suite, tutti verdi al 24 dicembre 2026. Una modifica futura che rompe qualcosa viene intercettata prima del deploy.
 5. **Trasparente**: il codice è linkato dall'header dell'app. Chiunque può verificare cosa fa Budgee con i propri dati.
 6. **Tuo**: l'intero account si scarica in un unico archivio, la cancellazione non lascia residui, e l'unica funzione che manda dati a un terzo lo chiede prima e si può spegnere.
 7. **Senza un muro davanti**: le transazioni si leggono e si scrivono nei documenti mensili, e il passo che ferma la crescita del record unico è costruito, provato e in attesa di essere acceso.
 8. **Con le regole scritte**: termini d'uso e informativa privacy si leggono prima di registrarsi, l'accettazione resta agganciata alla versione del testo, e una versione nuova dell'app non subentra finché non sei tu a dire di sì.
 
-Il prossimo ciclo di sviluppo parte da una base molto più protetta da test e da audit di sicurezza rispetto a dieci mesi fa, ha pronto e collaudato il passo che toglie il tetto di archiviazione, e può aggiungere una lingua senza rimettere mano al codice.
+Il prossimo ciclo di sviluppo parte da una base molto più protetta da test e da audit di sicurezza rispetto a un anno fa, ha pronto e collaudato il passo che toglie il tetto di archiviazione, e può aggiungere una lingua senza rimettere mano al codice.

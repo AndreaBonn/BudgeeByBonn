@@ -36,6 +36,7 @@
 20. [Your data and your privacy](#20-your-data-and-your-privacy)
 21. [Working offline](#21-working-offline)
 22. [When something does not add up](#22-when-something-does-not-add-up)
+23. [Budgee and AI assistants (MCP)](#23-budgee-and-ai-assistants-mcp)
 
 ---
 
@@ -75,7 +76,7 @@ If a field blocks the form, the error appears under that field. It used to appea
 
 ### Signing in and out
 
-The **Profile** menu in the header holds the sign-out button, together with the theme, the language and the currency. See [chapter 3](#3-finding-your-way-around). Budgee signs you out on its own after a long stretch of inactivity, which is deliberate: this is financial data on a device that might not be only yours.
+The **Profile** menu in the header holds the sign-out button, together with the theme, the language and the currency. See [chapter 3](#3-finding-your-way-around). Budgee keeps you signed in until you sign out yourself: on a shared device, remember to sign out from the **Profile** menu.
 
 ### Changing your password
 
@@ -93,12 +94,13 @@ The demo lives in the browser tab only: a banner at the top says so, and the sam
 
 ## 3. Finding your way around
 
-Budgee is divided into nine sections. On a desktop they are the tabs under the title. On a phone a bar at the bottom keeps the four you use every day, **Expenses**, **Income**, **Savings** and **Budget**, and a fifth button, **More**, opens a panel with the other five: Categories, Investments, Financings, Open Accounts and Documents.
+Budgee is divided into ten sections, and it opens on **Home**. On a desktop they are the tabs under the title. On a phone a bar at the bottom keeps the four you use every day, **Expenses**, **Income**, **Savings** and **Budget**, and a fifth button, **More**, opens a panel with the other five: Categories, Investments, Financings, Open Accounts and Documents.
 
 ![The expenses section on a phone, with the bottom bar](./docs/screenshots/en/26-mobile-expenses.png)
 
 | Section | What lives there |
 |---|---|
+| **Home** | The month at a glance, the comparisons, the due dates and the latest expenses |
 | **Expenses** | Everything you spend, the calendar, the trends, the cash share |
 | **Income** | Everything you earn |
 | **Savings** | What is left over, your available liquidity and your goals |
@@ -130,6 +132,44 @@ Two things stay outside the menu. The **meal vouchers** button appears next to i
 ### The buttons of a section
 
 Each section opens with a row of actions. In **Expenses** and **Income** it reads **Add expense** or **Add income**, **Scan** (the receipt scan, [chapter 6](#6-scanning-a-receipt-with-ai)), **Import** (Excel, [chapter 19](#19-importing-and-exporting)), **Search**, **Customize** and **Recurring** ([chapter 8](#8-recurring-transactions)). Investments, Financings, Open Accounts and Budget have the **Add** button and, except Budget, **Search**. On a phone the buttons wrap into full rows.
+
+### The Home tab
+
+Budgee opens on Home, the tab that answers "how am I doing this month?". From top to bottom:
+
+![The Home tab](./docs/screenshots/en/29-home.png)
+
+1. **Your month**: how much you have left to spend and, if you have a budget, the most you can spend per day. Without a budget the calculation starts from the month's income and the tab offers **Set a budget**.
+2. **Comparison cards** for income, expenses and savings, set against last month, the same month last year and the start of the year. Tap **See the items** on a card to open the entries behind the number, split by category and by transaction.
+3. **Upcoming due dates**: recurring items and financing instalments for the next seven days. If recurring items are waiting for confirmation, a button opens the confirmation.
+4. **Categories at risk**: the ones that have already used more than 80% of their budget limit.
+5. **Latest expenses**: the five most recent, with **See all** to open the Expenses section.
+6. **The period report**, at the bottom of the tab.
+
+The **+ Expense** and **+ Income** buttons open the right form with the cursor already on the amount. The shortcuts of the installed app do the same: long-press the Budgee icon on your phone and **+ Expense** and **+ Income** appear. Like the other tabs, Home can be reordered and simplified from **Customize**.
+
+### Simple mode
+
+Budgee has two modes on the same data: **Full**, with every feature, and **Simple**, for people who only want to record expenses and income and see how things are going.
+
+![Simple mode](./docs/screenshots/en/30-simple-mode.png)
+
+**Choosing the mode**
+
+- On your first sign-in, before the tutorial, Budgee asks **How do you want to use Budgee?**. If you already have data, you go straight to Full without being asked.
+- To change at any time, open the **Profile** menu and use the **Mode** row. The simple Home also has a **Switch to the full version** link.
+
+**What changes in Simple mode**
+
+- Four tabs remain: Home, Expenses, Income and Financing.
+- The forms ask only for the essentials: country, links, deductible, meal vouchers and subcategory are hidden.
+- The payment method is picked with one tap on a button, and Budgee suggests the one you used last for that kind of entry.
+- Home shows the month (what you earned minus what you spent), the due dates and the latest entries.
+- Customize is not available, and the choices you made in Full are waiting for you, untouched, when you go back.
+
+**What does not change.** The data is the same: an entry recorded in one mode shows up in the other, and the hidden fields an entry already had are left alone if you edit it.
+
+**To complete.** When you return to Full mode, Home lists the entries created in Simple mode that miss a detail (the country, for example). You complete them from there, one by one, and tap **I am done** once you have reviewed the period. If there is nothing to complete, the section does not appear.
 
 ### Filtering by period
 
@@ -163,7 +203,7 @@ The update never starts on its own. A version taking over while you are typing a
 | **Subcategory** | Optional but recommended: it is what makes the analyses readable. |
 | **Date** | Defaults to today. |
 | **Payment method** | Required when you fill the form by hand. See [chapter 7](#7-payment-methods). |
-| **Location** | Optional. The country where you made the expense, picked from a list you can search by typing. See "Where you spent" below. |
+| **Location** | Optional. The country where you made the expense, picked from a list you can search by typing. At the top of the list you find the last three countries you used. See "Where you spent" below. |
 | **Link to a financing or an investment** | The two link fields sit behind this toggle, closed by default. Open it to tie the expense to a loan instalment (the balance goes down by itself) or to an investment. |
 | **Recurring** | Turns the expense into a recurring one. See [chapter 8](#8-recurring-transactions). |
 | **Tax-deductible** | Flags the expense for the end-of-year report. See [chapter 14](#14-deductible-expenses). |
@@ -288,6 +328,17 @@ The meal voucher is the only method that works both ways: you receive it as comp
 
 After that, every income in vouchers raises the balance and every expense lowers it. The figure updates as soon as you record the movement. The opening balance can be corrected at any time from the same panel.
 
+**Paying partly with meal vouchers.** An expense can be paid half with vouchers and half with another method, in a single entry.
+
+1. In the expense form choose **Meal Voucher** as the payment method.
+2. Choose **All of it** if you paid entirely with vouchers, or **Only part of it**.
+3. With **Only part of it**, type the share paid with vouchers. Budgee works out the rest by itself and updates it if you change the amount or the share.
+4. Choose the method you used for the rest, for example cash, and save.
+
+Example: a 12.50 expense with 8.00 in vouchers and the rest in cash lowers the voucher balance by 8.00 and the liquid balance by 4.50. The share must be above zero and below the total, otherwise the form flags the field and does not save. A split expense cannot be recurring, and an expense paid with vouchers, wholly or partly, cannot be flagged as deductible. In the list and in the detail the expense appears as "Meal voucher 8.00 + Cash 4.50", and search finds it when you filter by either method.
+
+**Trend and autonomy.** With vouchers switched on, Budgee also shows a **Trend** panel: received, spent and the cumulative difference, with a chart over the period you choose (weekly for the last three months, monthly for the last twelve, monthly since the start of the year, yearly over the whole history). When there is enough history, a sentence tells you how many months your balance lasts at the current pace.
+
 **They stay out of your liquidity.** In the current balance card, meal vouchers sit on a line of their own and do not enter the total, nor the month-end projection. They are real money, but spendable only in certain places: adding them in would say you can count on them for the rent. In period totals, budgets and savings they count like any other movement.
 
 **A negative balance is not hidden.** If the count goes below zero, the panel shows the sign and explains it: either the opening balance is wrong or a credit is missing. Zeroing it would remove the only useful signal.
@@ -305,6 +356,18 @@ Rent, salary, subscriptions, insurance, instalments: things that come back.
 1. While adding an expense or an income, switch on **Recurring**.
 2. Choose the frequency: daily, weekly (with the day of the week), monthly (first day, last day, or a specific day) or yearly.
 3. Save.
+
+### Scheduling a one-time payment
+
+A recurring entry is not only for things that come back: it also handles a single payment on a future date, such as the car tax.
+
+1. While adding an expense or an income, switch on **Recurring or scheduled expense** (**Recurring or scheduled income** for an income).
+2. In the frequency window choose **One-time**. The **Payment date** field appears.
+3. Pick today or a later date, then save. Budgee confirms with "Payment scheduled for ...".
+
+Until that day the entry does not touch the balance or the totals. In the **Recurring** list you find it labelled **Scheduled for** with the date. From the due date on, Budgee asks you to confirm it with the same window used for recurring items. Confirming creates the transaction, with the scheduled date and not the confirmation date, and the request does not come back. If it is no longer needed, choose **Cancel payment**: the entry closes without creating anything.
+
+To change the date of a scheduled payment, delete it and create it again.
 
 ### They ask before they land
 
@@ -406,6 +469,18 @@ Invested capital, expected returns, actual returns, average interest rate, the n
 
 ![Investment portfolio](./docs/media/features/en/investimenti.gif)
 
+### The card wallet
+
+In the Investments section, active investments are cards peeking out of a wallet, with a count at the top. Liquidated ones stay lower down, in a list.
+
+![The investment wallet](./docs/screenshots/en/31-investment-wallet.png)
+
+1. Tap a card: a popup opens with the full investment sheet, with the same data and the same buttons as ever (add capital, withdraw, add return).
+2. After an edit the popup stays open with the updated data.
+3. Close it to go back to the wallet.
+
+The card shows the invested capital, never the market value. The total invested sits in the pocket of the wallet, with its detail rows. The **average rate** is shown in two versions: **Active investments** and **Overall**, which includes the liquidated ones.
+
 ### Management fees
 
 When you link an expense to an investment, a **Link type** field asks whether it is a **Capital contribution** or a **Management fee**. A fee does not add to the invested capital: it lowers the net return. The same choice is available when you edit the expense and on recurring expenses, and fees are labelled in the expense list.
@@ -443,6 +518,16 @@ From then on, an expense linked to that loan reduces the balance by itself. The 
 
 ![Loans with payment progress](./docs/screenshots/en/16-financings.png)
 
+### Paying an instalment
+
+Every active financing has a **Pay installment** button.
+
+1. Open the **Financing** section and find the financing.
+2. Press **Pay installment**. The expense form opens already filled in: amount equal to the instalment, the financing's currency, the financing linked and direct debit as the method.
+3. Check the fields, change them if needed (for example the amount of a different instalment) and save.
+
+The remaining balance goes down by the instalment on its own. The button is there in both modes. For extra repayments and consumer loans there are the categories **Extra Loan Payment** and **Consumer Loan**.
+
 ---
 
 ## 13. Open accounts
@@ -471,6 +556,24 @@ The section totals separate credits from debts and show the net figure. Everythi
 Recurring deductible expenses are flagged by themselves. Deductible capital contributions on investments are counted too. You can remove the flag from an expense without deleting the expense.
 
 Everything here feeds [chapter 18](#18-documents-for-your-accountant).
+
+### The tax type
+
+Every deductible entry can have a **Tax type** chosen from a list of eighteen, for example supplementary pension, health expenses, mortgage interest, education or donations, with **Other** at the end.
+
+![The tax types of deductible expenses](./docs/screenshots/en/33-tax-types.png)
+
+**Setting it**
+
+1. Record the expense and switch on **Tax-deductible**. The **Tax type** field appears.
+2. If Budgee has an idea, the type is already chosen and carries the **suggested** label: this happens for an expense linked to a pension-fund investment and for the health and veterinary categories. It is a suggestion, not data: change it if it is wrong.
+3. Save. From then on the type is data stored on the entry, and it never changes by itself.
+
+You can also pick the type in the expense edit popup, on extra entries and on a recurring deductible one. If an entry stops being deductible it loses its type.
+
+**Reading the summary.** In the year's deductible expenses popup, the **By tax type** section adds up the entries per type, with a filter by type and, for supplementary pensions, the breakdown by fund. Next to every type that has a limit you find the year's **Cap** and how much of it is left.
+
+Two things to keep in mind. The numbers are indicative and are not a tax return: Budgee does not know your income, so it does not calculate the tax. And the pension headroom is overstated if you do not record the contributions from your employer and other funds: the summary says so and offers **Add an unrecorded contribution**, which opens the form with the type already chosen. If some entries are left out because an exchange rate is missing, the summary tells you.
 
 ---
 
@@ -508,6 +611,23 @@ In the Expenses tab, the **Geographic Distribution** section shows where you spe
 The **Year** selector narrows it to one year or **All years**, and the **Continent** selector zooms the map, with **Whole world** as the widest view. It opens on the continent where you have the most expenses, counted by number of expenses and not by amount, so one large transfer abroad does not move the starting view. This section follows its own selectors and not the period filter of the tab.
 
 The gear in the corner, **Manage expenses without a country**, carries a badge with the number of expenses without a country over your whole history. The window lists them: pick a country, tick the expenses you made there, and save once.
+
+### Exploring a chart by dragging
+
+Line charts with time on the horizontal axis are explored with a finger or a mouse: the expense and income trend, cumulative expenses and income, savings, the charts of the month, income and outflows in the report and the value of a crypto position.
+
+![The slider on a chart](./docs/screenshots/en/32-chart-slider.png)
+
+1. Drag your finger (or the mouse) across the chart. The cursor snaps from one real point to the next.
+2. The part already covered takes the colour of the series.
+3. Under the chart the values of the chosen point appear: the period and the figures.
+4. When the chart opens, the cursor starts at the most recent point.
+
+Where a point has a detail view, a button under the chart opens it: it replaces the old tap on the point. The cursor can also be moved from the keyboard, and a screen reader reads the values of the point.
+
+### Cumulative expenses and income
+
+In the Expenses and Income sections a chart shows how much you have spent or earned up to a given day, adding up as it goes. The **Period** menu picks the range: **This year**, **Last year**, **Year by year** or **All time**. This chart too is explored by dragging.
 
 ### The month's budget on the trend chart
 
@@ -664,6 +784,154 @@ If you use Budgee on more than one device, changes made on one show up on the ot
 **The backup has not run.** It starts when you open the app, not on a schedule. Open Budgee with Drive connected and it catches up.
 
 **A recurring transaction has not appeared.** It waits for your confirmation. Look at **Recurring**.
+
+---
+
+## 23. Budgee and AI assistants (MCP)
+
+### What it is
+
+Budgee MCP is a small program that runs on your computer and lets an MCP-compatible AI assistant (Claude Code, Claude Desktop and others) answer questions about your Budgee data. MCP is the protocol an assistant uses to call external tools.
+
+There is no web API and no Budgee server in between. The program signs in to Firebase with your account, reads only that account's data and goes through the same security rules as the app. You download it, configure it once and register it in your assistant.
+
+It is an option for people who want to ask an AI assistant about their own accounts. If you do not use it, you lose nothing of the app.
+
+### What it does and does not do
+
+- **Read-only.** It never writes anything: it does not add, edit or delete.
+- **No market prices.** An investment is reported at cost basis, never at market value.
+- **No currency conversion.** Every amount is given per currency, for example 120.50 in EUR and 30 in USD, never added together.
+- **Only accounts in the monthly format.** Your account migrates by itself the first time you open the app after 22 September 2026. If the tools answer `NOT_MIGRATED`, open Budgee once and try again.
+
+Six tools, which the assistant picks by itself according to the question:
+
+| Tool | What it returns |
+|---|---|
+| `month_summary` | Income, expenses and balance for a month, expenses by category and budgets with limit and spent |
+| `list_transactions` | The list of expenses and income, filterable by dates, category and type |
+| `spending_by_category` | Expenses by category over a range, highest first |
+| `list_recurring` | Recurring items, expense and income, with frequency and status |
+| `list_financings` | Financings: instalment, instalments paid and total, remaining balance |
+| `list_investments` | Investments at cost basis, with the declared expected returns |
+
+### Requirements
+
+- **Node.js 20 or later** (tested on 20, 22 and 24).
+- **Linux or macOS.** On Windows the program refuses to start: use it inside WSL.
+- A Budgee account that has been opened at least once after 22 September 2026.
+- An MCP-compatible assistant, for example Claude Code or Claude Desktop.
+
+### Install and verify
+
+Download the file from the latest release and check that it is the published one:
+
+```bash
+mkdir -p ~/.local/share/budgee-mcp && cd ~/.local/share/budgee-mcp
+curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs
+curl -LO https://github.com/AndreaBonn/BudgeeByBonn/releases/latest/download/budgee-mcp.mjs.sha256
+sha256sum -c budgee-mcp.mjs.sha256      # macOS: shasum -a 256 -c budgee-mcp.mjs.sha256
+```
+
+The check must answer `OK`. If it does not, delete the file and download it again: do not use it. To see the version: `node budgee-mcp.mjs --version`. The `--help` command lists the commands.
+
+### Set up the credentials with `init`
+
+```bash
+node budgee-mcp.mjs init
+```
+
+The command asks for your Budgee email and password. The password is not shown as you type it. Then:
+
+1. It tries the sign-in. If the email or password is wrong it writes nothing.
+2. It writes the credentials file to `~/.config/budgee-mcp/credentials.json`, readable only by you. If the file already exists, it replaces it only if you answer `s`.
+3. It prints the exact command to register it in Claude Code, with the real paths of your computer, and the three values (command, argument, variable) to set up another assistant.
+
+Ctrl-C cancels.
+
+### Connect it to Claude Code
+
+Copy the command that `init` printed. It has this shape, with your computer's paths in place of the placeholders:
+
+```bash
+claude mcp add budgee \
+  --env BUDGEE_CREDENTIALS_PATH=/absolute/path/credentials.json \
+  -- node /absolute/path/budgee-mcp.mjs
+```
+
+The program must be registered with no other arguments: an unknown argument makes it exit with an error.
+
+### Connect it to Claude Desktop
+
+Add a `budgee` entry to Claude Desktop's MCP servers, with the absolute paths of your computer in place of the placeholders:
+
+```json
+{
+  "mcpServers": {
+    "budgee": {
+      "command": "node",
+      "args": ["/absolute/path/budgee-mcp.mjs"],
+      "env": {
+        "BUDGEE_CREDENTIALS_PATH": "/absolute/path/credentials.json"
+      }
+    }
+  }
+}
+```
+
+### Questions to try
+
+- "How did November go? Income, expenses and balance." (`month_summary`)
+- "How much did I spend per category since the start of the year?" (`spending_by_category`)
+- "Show me last month's grocery expenses." (`list_transactions`)
+- "Which recurring items do I have active?" (`list_recurring`)
+- "How many instalments are left on my mortgage?" (`list_financings`)
+- "How much have I invested, at cost basis?" (`list_investments`)
+
+Without a date range the program reads every month of the account, and each month is one database read: on an account with many months it is better to name a period.
+
+### Updating it
+
+Download the new release over the old file with the same `curl` commands and repeat the fingerprint check. The credentials file and the registration in the assistant stay as they are.
+
+### If you change your Budgee password
+
+The credentials file holds the old password. Run `node budgee-mcp.mjs init` again and answer `s` when it asks to replace the file.
+
+### When something does not work
+
+Errors have a code. The program's messages are in Italian.
+
+| Code | What it means | What to do |
+|---|---|---|
+| `AUTH_FAILED` | Wrong email or password | Run `init` again with the right details, then restart the assistant: after a refusal the running program does not retry the sign-in for 5 minutes |
+| `UNAVAILABLE` | Network or Firebase not reachable | Check your connection and try again |
+| `NOT_MIGRATED` | The account is still in the old format | Open the Budgee app once, then try again |
+| `SCHEMA_UNSUPPORTED` | The account is newer than the program knows | Download the latest release |
+| `PERMISSION_DENIED` | The security rules deny the read | Try `init` again; if it persists, report it with the [feedback guide](./FEEDBACK.md) |
+| `VALIDATION_ERROR` | A value in the request is not valid, for example a badly written date | Rephrase the question with dates as year-month-day |
+| `CREDENTIALS_MISSING` | The path of the credentials file is not set | Register it again with `--env BUDGEE_CREDENTIALS_PATH=...` |
+| `CREDENTIALS_NOT_FOUND` | The file does not exist | Run `init` again |
+| `CREDENTIALS_INSECURE` | The file or its folder has permissions that are too open, another owner, or the file is a symbolic link | The message says which: usually `chmod 600` on the file and `chmod 700` on the folder |
+| `CREDENTIALS_INVALID` | The file is not valid JSON or a field is missing | Run `init` again |
+| `INTERNAL` | Unexpected error | Try again; if it persists, report it |
+
+A tool error does not close the program: the next question gets an answer. The `CREDENTIALS_*` errors are different: the file is read at startup, so the program writes the code and stops. For every question the program writes one log line to stderr, with no amounts, descriptions or emails, for example `tool=month_summary outcome=ok`.
+
+### What to know before using it
+
+These are the points that matter most, and they are worth reading.
+
+- **The password is on disk, in plain text.** The credentials file holds your Budgee password. The only protection is that it is readable only by you.
+- **The read-only limit is in the program, not in the database.** The access the program gets could also write. That it does not is guaranteed by its code, which uses no write function, and by the tests that check it. The database rules do not prevent it.
+- **An assistant that reads your finances can leak them.** If the same assistant can also send email or browse the web, a malicious page or email could ask it to send out what it has read. Use Budgee only in conversations you trust and keep confirmation on for the tools that send something outside.
+- **The data goes to the assistant.** What the program reads is shown to the model of the assistant you use, under its terms.
+
+The path of the data and the program's protections are described in [SECURITY](./SECURITY.md).
+
+### License
+
+Budgee MCP can be used for personal, non-commercial purposes, in unmodified copies: section 9 of the [LICENSE](./LICENSE) applies. Third-party components are listed in `THIRD_PARTY_LICENSES.txt`, attached to every release.
 
 ---
 
