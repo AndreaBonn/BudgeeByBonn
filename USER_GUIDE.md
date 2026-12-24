@@ -830,7 +830,7 @@ Six tools, which the assistant picks by itself according to the question:
 
 ### Install and verify
 
-Download the file from the latest release and check that it is the published one:
+The commands go in the Terminal: on macOS it is in Applications > Utilities > Terminal. Download the file from the latest release and check that it is the published one:
 
 ```bash
 mkdir -p ~/.local/share/budgee-mcp && cd ~/.local/share/budgee-mcp
@@ -879,7 +879,7 @@ Claude Desktop reads MCP servers from a configuration file, `claude_desktop_conf
 
 Add a `budgee` entry to the MCP servers. If the file already has an `"mcpServers"` block, the entry goes inside that one, separated from the others by a comma, without creating a second block. The values are the three that `init` printed at the end: command (`node`), argument (the path of `budgee-mcp.mjs`) and variable (`BUDGEE_CREDENTIALS_PATH`, the path of the credentials file).
 
-Paths must be written in full: inside the JSON the tilde `~` is not expanded. Example on macOS, with your user name in place of `<your-name>`:
+Paths must be written in full: inside the JSON the tilde `~` is not expanded. Example on macOS, with your user name in place of `<your-name>` (the command `echo $HOME` in the Terminal prints the `/Users/<your-name>` part already filled in):
 
 ```json
 {
@@ -898,6 +898,8 @@ Paths must be written in full: inside the JSON the tilde `~` is not expanded. Ex
 Save the file, then quit Claude Desktop completely and reopen it. On macOS closing the window is not enough: use Cmd+Q.
 
 If Claude Desktop cannot find `node` (this happens when Node is installed with a version manager), write the full path printed by `which node` in the terminal in place of `"node"`.
+
+If after the restart Claude Desktop does not list budgee among its tools, check three things: that the file is valid JSON (one comma too many or too few is enough to break it), that the paths are complete and without `~`, and that you quit the app with Cmd+Q before reopening it.
 
 ### Check that it works
 

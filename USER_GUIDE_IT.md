@@ -830,7 +830,7 @@ Sei strumenti, che l'assistente sceglie da solo secondo la domanda:
 
 ### Installarlo e verificarlo
 
-Scarica il file dall'ultima release e controlla che sia quello pubblicato:
+I comandi si scrivono nel Terminale: su macOS lo trovi in Applicazioni > Utility > Terminale. Scarica il file dall'ultima release e controlla che sia quello pubblicato:
 
 ```bash
 mkdir -p ~/.local/share/budgee-mcp && cd ~/.local/share/budgee-mcp
@@ -879,7 +879,7 @@ Claude Desktop legge i server MCP da un file di configurazione, `claude_desktop_
 
 Aggiungi una voce `budgee` ai server MCP. Se il file ha già un blocco `"mcpServers"`, la voce va dentro quello, separata dalle altre da una virgola, senza creare un secondo blocco. I valori sono i tre che `init` ha stampato alla fine: comando (`node`), argomento (il percorso di `budgee-mcp.mjs`) e variabile (`BUDGEE_CREDENTIALS_PATH`, il percorso delle credenziali).
 
-I percorsi vanno scritti per intero: dentro il JSON la tilde `~` non viene espansa. Esempio su macOS, con il tuo nome utente al posto di `<tuo-nome>`:
+I percorsi vanno scritti per intero: dentro il JSON la tilde `~` non viene espansa. Esempio su macOS, con il tuo nome utente al posto di `<tuo-nome>` (il comando `echo $HOME` nel Terminale stampa la parte `/Users/<tuo-nome>` già completa):
 
 ```json
 {
@@ -898,6 +898,8 @@ I percorsi vanno scritti per intero: dentro il JSON la tilde `~` non viene espan
 Salva il file, poi chiudi del tutto Claude Desktop e riaprilo. Su macOS chiudere la finestra non basta: usa Cmd+Q.
 
 Se Claude Desktop non trova `node` (succede quando Node è installato con un gestore di versioni), al posto di `"node"` scrivi il percorso completo che stampa `which node` nel terminale.
+
+Se dopo il riavvio Claude Desktop non mostra budgee fra i suoi strumenti, controlla tre cose: che il file sia un JSON valido (una virgola in più o in meno basta a invalidarlo), che i percorsi siano completi e senza `~`, e di aver chiuso l'app con Cmd+Q prima di riaprirla.
 
 ### Verificare che funzioni
 

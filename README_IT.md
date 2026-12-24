@@ -23,7 +23,7 @@ Una web app gratuita per tenere traccia di spese, entrate, budget, investimenti 
 
 Budgee è un'app per le finanze personali che si apre dal browser e si installa sul telefono o sul computer come un'app qualsiasi, senza passare da uno store. Registri spese ed entrate, imposti budget mensili, segui investimenti, crypto e finanziamenti, conservi i documenti finanziari su Google Drive e fissi obiettivi di risparmio, dal telefono o dal computer, con gli stessi dati su ogni dispositivo.
 
-È nata per chi tiene i conti su un quaderno o su un foglio di calcolo disordinato e vuole qualcosa di più semplice senza rinunciare al dettaglio. Niente abbonamento, niente versione premium, niente pubblicità. Funziona offline e si sincronizza quando torna la connessione, e tiene un backup settimanale sul tuo Google Drive. È il progetto di una sola persona, Andrea Bonacci.
+È nata per chi tiene i conti su un quaderno o su un foglio di calcolo disordinato e vuole qualcosa di più semplice senza rinunciare al dettaglio. Niente abbonamento, niente versione premium, niente pubblicità. Funziona offline e si sincronizza quando torna la connessione, e, se colleghi Google Drive, ci salva una copia dei dati ogni settimana quando apri l'app. È il progetto di una sola persona, Andrea Bonacci.
 
 ## Inizia in 3 passi
 
@@ -344,7 +344,7 @@ Ne esce un unico ZIP con i documenti che hai scelto, le spese deducibili e detra
 - **Sai a cosa acconsenti.** La registrazione chiede di accettare i [termini d'uso](https://financial-management-by-bonn.web.app/src/pages/terms.html), con la casella mai prespuntata. L'accettazione viene registrata con la versione del testo e un orario fissato dal server, e nessuno può riscriverla dopo.
 - **Di' di no all'AI.** La scansione degli scontrini è spenta finché non la accendi e chiede un consenso suo.
 
-Ogni utente può accedere solo ai propri dati, e lo impongono le regole del database; niente tracciamento, niente pubblicità.
+Ogni utente può accedere solo ai propri dati, e lo impongono le regole del database (chi gestisce il progetto Firebase, tecnicamente, può accedervi dalla console: vedi [Sicurezza](./SECURITY_IT.md)); niente tracciamento, niente pubblicità.
 
 ### Lingue, tema e mobile
 

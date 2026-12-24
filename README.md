@@ -23,7 +23,7 @@ A free web app to track expenses, income, budgets, investments and loans, instal
 
 Budgee is a personal finance app that opens in your browser and installs on a phone or a computer like any other app, without going through a store. You record expenses and income, set monthly budgets, follow investments, crypto and loans, keep financial documents on Google Drive and set savings goals, from a phone or a computer, with the same data on every device.
 
-It was built for people who keep their finances in a notebook or a messy spreadsheet and want something easier without giving up detail. There is no subscription, no premium tier and no advertising. It works offline and syncs when the connection comes back, and it keeps a weekly backup on your own Google Drive. It is the project of one person, Andrea Bonacci.
+It was built for people who keep their finances in a notebook or a messy spreadsheet and want something easier without giving up detail. There is no subscription, no premium tier and no advertising. It works offline and syncs when the connection comes back, and, if you connect Google Drive, it saves a copy of your data there every week when you open the app. It is the project of one person, Andrea Bonacci.
 
 ## Get started in 3 steps
 
@@ -344,7 +344,7 @@ What comes out is a single ZIP with the documents you picked, your deductible an
 - **Know what you agree to.** Registration asks you to accept the [terms of use](https://financial-management-by-bonn.web.app/src/pages/terms.html), with the box never pre-ticked. The acceptance is recorded with the version of the text and a server timestamp, and nobody can rewrite it afterwards.
 - **Say no to the AI.** Receipt scanning is off until you turn it on and asks for a consent of its own.
 
-Each user can only access their own data, enforced by the database rules; there is no tracking and no advertising.
+Each user can only access their own data, enforced by the database rules (whoever runs the Firebase project can technically reach it from the console: see [Security](./SECURITY.md)); there is no tracking and no advertising.
 
 ### Languages, theme and mobile
 
